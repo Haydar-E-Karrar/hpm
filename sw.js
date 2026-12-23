@@ -1,5 +1,5 @@
 /* HPM offline shell. Holds the app files only, never your data. */
-const C="hpm-2049e20673",A=["./","./manifest.json","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png"];
+const C="hpm-id2",A=["./","./manifest.json","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png"];
 const fill=()=>caches.open(C).then(c=>c.addAll(A.map(a=>new Request(a,{cache:"reload"}))));
 self.addEventListener("install",e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
 // other apps share this address, so only ever remove HPM's own old copies
