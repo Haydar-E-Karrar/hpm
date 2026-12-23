@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3WDGVx9/Yms2B7aEMNM87Xi2VNPAB2eUezlkJM27h+s=' 'sha256-fE2GAQ3g7X+pTB2Xr2Naeb66DLUthg9xAQ+U+txHOWQ='; style-src 'unsafe-inline'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#100e0a">
+<title>HPM</title><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#100e0a;--p:#1a1711;--line:#352e21;--ink:#f3ebda;--mut:#b3a78f;--gold:#dca63f;--red:#f0705c;--grey:#8d8a83;--serif:"Noto Serif",Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;padding:0 16px calc(84px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+header{max-width:640px;margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:64px}
+h1{font:600 21px var(--serif);letter-spacing:.16em;margin:0;color:var(--gold)}
+main{max-width:640px;margin:auto;display:grid;gap:14px}main>*{min-width:0}
+.card{background:var(--p);border:1px solid var(--line);border-radius:8px;padding:18px 16px}
+h2{font:600 18px/1.3 var(--serif);margin:0 0 14px}h3{font:600 20px var(--serif);margin:0 0 8px}p{margin:0 0 12px}.card>:last-child{margin-bottom:0}
+.lead{padding:8px 2px 10px}.lead p{font:400 22px/1.42 var(--serif);margin:0}.lead b{color:var(--gold);font-weight:600}
+.note,small,label{color:var(--mut);font-size:14px}.note{margin-top:12px}label{display:block;margin:16px 0 6px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gold,.ghost,.danger{min-height:48px;padding:0 18px;border-radius:6px;font-weight:600}.gold{background:var(--gold);color:#1a1200}.ghost{border:1px solid #5b4f38}.danger{border:1px solid var(--red);color:var(--red)}
+button:disabled{opacity:.4}.wide{width:100%;margin-top:14px}.link{color:var(--gold);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid #5b4f38;border-radius:6px;padding:12px;min-height:48px;margin-bottom:8px}::placeholder{color:#8f846e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+.stats{display:flex;gap:26px;margin-bottom:16px;flex-wrap:wrap}.stat b{display:block;font:600 25px/1.2 var(--serif)}.stat span{color:var(--mut);font-size:14px}
+ul{list-style:none;margin:0;padding:0}.plain li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);min-height:48px}.plain span{flex:1}em{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}.x{color:var(--red);min-height:44px}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;color:var(--mut)}.big dt{font-weight:400;color:var(--mut);font-size:14px}.big dd{color:var(--ink)}
+.heat{display:grid;grid-template-columns:44px repeat(7,1fr);gap:2px;font-size:12px;color:var(--mut);text-align:center}.heat .hr{text-align:right;padding-right:6px;line-height:20px;white-space:nowrap}
+.cell{height:20px;border-radius:3px;background:color-mix(in srgb,#f2bb50 calc(var(--v)*100%),#29241a)}.cell.on{outline:2px solid var(--ink)}
+.readout{margin:12px 0 0;min-height:24px}.scale,.ends{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}.scale i{height:8px;flex:0 0 110px;border-radius:4px;background:linear-gradient(90deg,#29241a,#f2bb50)}.ends{justify-content:space-between;margin:4px 0}
+svg{display:block;width:100%;height:auto}.b{fill:var(--gold)}.axis{stroke:var(--line)}
+.bars{display:grid;gap:14px}.bar>div{display:flex;justify-content:space-between;gap:12px}.bar em{white-space:nowrap}.bar i{display:block;height:8px;margin-top:5px;background:#29241a;border-radius:0 4px 4px 0}.bar u{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}.bar small{display:block;margin-top:4px}
+.bars+p,.bars+ul{margin-top:16px}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips li{border:1px solid var(--line);border-radius:6px;padding:6px 10px}.chips em{margin-inline-start:8px}
+blockquote{margin:10px 0 0;padding:10px 12px;background:var(--bg);border-radius:6px;white-space:pre-wrap}blockquote small{display:block;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th{color:var(--mut);font-weight:400;font-size:13px}th,td{text-align:right;padding:9px 0;border-bottom:1px solid var(--line)}td:first-child{text-align:left}
+.map{margin-top:10px}.nd rect{fill:var(--bg);stroke:var(--grey);stroke-width:1}.nd text{fill:var(--ink);font-size:13px}.nd{cursor:pointer}.nd.s3 rect{stroke:var(--red);stroke-width:2}.nd.s2 rect{stroke:var(--gold)}.nd.at rect{fill:#29241a;stroke:none}.nd.dim{opacity:.35}
+.ln{fill:none;stroke-width:1.2;opacity:.45;stroke:var(--grey)}.ln.s3{stroke:var(--red)}.ln.s2{stroke:var(--gold)}.ln.dim{opacity:.07}.ln.hot{opacity:1;stroke-width:2}
+.key{display:flex;gap:18px;font-size:14px;margin-top:12px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid;margin-right:6px;vertical-align:-1px}.k3::before{color:var(--red)}.k2::before{color:var(--gold)}.k1::before{color:var(--grey)}
+.leak{border-top:1px solid var(--line)}.leak summary{display:flex;align-items:center;gap:10px;min-height:52px}.leak b{flex:1;font-weight:500}.tag{font-size:13px;width:58px;text-align:center;border:1px solid;border-radius:4px;padding:1px 0}.tag::before{display:none!important}.tag.k3{color:var(--red)}.tag.k2{color:var(--gold)}.tag.k1{color:var(--mut)}
+.sample{margin:0;color:var(--gold)}.empty,.gate{text-align:center;padding:22vh 0}
+nav{position:fixed;inset:auto 0 0;background:#15120d;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;max-width:128px;min-height:60px;font-size:14px;color:var(--mut);border-top:2px solid transparent}nav [aria-current=page]{color:var(--gold);border-color:var(--gold);font-weight:600}
+dialog{background:var(--p);color:var(--ink);border:1px solid #5b4f38;border-radius:10px;width:min(440px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#000b}
+#toast{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:500px;margin:auto;background:var(--ink);color:#1a1200;border-radius:6px;padding:12px 16px;opacity:0;pointer-events:none;transition:opacity .15s}#toast.on{opacity:1}#toast.bad{background:var(--red)}
+.pic{overflow:auto;max-height:420px;border-radius:6px;background:var(--bg)}.pic img{display:block;width:100%}.pic img.zoom{width:320%;max-width:none}.pic img.lift{filter:brightness(2.1) contrast(1.15)}.row.l{justify-content:flex-start;gap:22px;margin-top:4px}
+.hot{color:var(--red)!important;font-weight:600}.tick{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;color:var(--ink);font-size:16px}.tick input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--gold);flex:none}.says li{margin-top:10px;color:var(--mut)}.says b{color:var(--ink);font-weight:500}
+nav button{min-width:0}.leak summary em{text-align:right;font-size:14px}
+.reporting{padding:0;background:#fff}.reporting>:not(#rep):not(#toast){display:none!important}#rep{color:#1d1a14;background:#fff;min-height:100vh}.bar2{position:sticky;top:0;display:flex;gap:10px;padding:12px 16px;background:var(--bg);color:var(--ink)}
+#rep article{max-width:760px;margin:auto;padding:24px 18px 60px;font-size:15px}#rep h1{color:#1d1a14;letter-spacing:0;font-size:29px;margin:0 0 18px}#rep h2{font-size:19px;margin:28px 0 8px}#rep .co{color:#7a5510;font-weight:600;margin:0 0 6px}#rep .big1{font:600 24px var(--serif);margin:0 0 4px}#rep th,#rep td{text-align:left;vertical-align:top;border-color:#d8d0bf;padding:8px 10px 8px 0;font-size:14px}#rep th{color:#5f5747}#rep li{margin-left:18px;list-style:disc}#rep .ex{margin:6px 0 0;padding-left:8px;border-left:2px solid #c9a55a;color:#4c463a}#rep .warn{color:#a02a16;font-weight:600;margin-top:12px}#rep table{overflow-wrap:break-word}#rep tr{break-inside:avoid}#rep h2{break-after:avoid}
+label input:not([type=checkbox]){margin-top:6px}.chips .x{margin-left:10px;min-height:32px}td:empty{border:0}
+@media print{.bar2,#toast{display:none!important}@page{margin:16mm}#rep article{padding:0}}
+.id{display:flex;align-items:center;gap:12px}.id svg{width:42px;height:42px}.id h1{line-height:1.1}.id small{font-size:13px}
+.gate{max-width:360px;width:100%;margin:auto;padding:12vh 0 40px}.gate .logo{width:112px;height:112px;margin:0 auto 18px}.gate h1{font-size:34px;padding-left:.16em}.gate .nm{font-size:18px;font-weight:400;margin:2px 0 26px}.gate form{margin-bottom:10px}.err{color:var(--red);margin:4px 0 0;min-height:24px}
+.meter{display:flex;gap:4px;margin:2px 0 6px}.meter i{flex:1;height:5px;border-radius:3px;background:#352e21}.meter+small{display:block;margin-bottom:12px}.g1 i:nth-child(-n+1){background:var(--red)}.g2 i:nth-child(-n+2),.g3 i:nth-child(-n+3),.g4 i{background:var(--gold)}
+.away main,.away #rep,.away dialog{visibility:hidden}
+</style></head><body>
+<template id="mark"><svg class="logo" role="img" aria-label="HPM logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#dca63f" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="20" r="7.5"/><path d="M21.4 30.6A15 15 0 1 1 42.6 30.6"/><path d="M20 59A12 12 0 0 1 44 59"/><path d="M12 59A20 20 0 0 1 52 59"/><path d="M4 59A28 28 0 0 1 16.2 35.9M47.8 35.9A28 28 0 0 1 60 59"/><path d="M42.6 30.6L47.8 35.9M21.4 30.6L16.2 35.9" stroke-width="2"/><g fill="#f3ebda" stroke="none"><circle cx="32" cy="20" r="3"/><circle cx="21.4" cy="30.6" r="3.2"/><circle cx="42.6" cy="30.6" r="3.2"/><circle cx="32" cy="47" r="3.2"/></g></svg></template>
+<header hidden><div class="id"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#dca63f" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="20" r="7.5"/><path d="M21.4 30.6A15 15 0 1 1 42.6 30.6"/><path d="M20 59A12 12 0 0 1 44 59"/><path d="M12 59A20 20 0 0 1 52 59"/><path d="M4 59A28 28 0 0 1 16.2 35.9M47.8 35.9A28 28 0 0 1 60 59"/><path d="M42.6 30.6L47.8 35.9M21.4 30.6L16.2 35.9" stroke-width="2"/><g fill="#f3ebda" stroke="none"><circle cx="32" cy="20" r="3"/><circle cx="21.4" cy="30.6" r="3.2"/><circle cx="42.6" cy="30.6" r="3.2"/><circle cx="32" cy="47" r="3.2"/></g></svg><div><h1>HPM</h1><small>Human Pattern Mapping</small></div></div><button class="link" id="lock">Lock</button></header><main></main>
+<nav hidden aria-label="Sections"><button data-t="load">Posts</button><button data-t="rhythm">Rhythm</button><button data-t="voice">Voice</button><button data-t="mind">Mind</button><button data-t="clues">Clues</button><button data-t="threats">Threats</button></nav>
+<div id="toast" role="status"></div>
+<script>"use strict";
+// ===== ENGINE: pure functions, no page access, no network =====
+const E = (() => {
+const DAY=864e5, HOUR=36e5;
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+
+// ---------- reading files ----------
+function fixMeta(s){ // Facebook and Instagram exports store UTF-8 as Latin-1
+  if(typeof s!=="string"||!/[\u00c2-\u00f4][\u0080-\u00bf]/.test(s)||/[^\u0000-\u00ff]/.test(s))return s;
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0)));}catch(e){return s;}
+}
+function toTime(v,utc){
+  if(v==null||v==="")return null;
+  if(typeof v==="number"||/^\d{10}(\d{3})?$/.test(v)){const n=+v;return {t:n>1e11?n:n*1000,clock:true};}
+  let s=String(v).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const [y,m,d]=s.split("-");return {t:+new Date(y,m-1,d,12),clock:false};}
+  s=s.replace(/ UTC$/,"Z").replace(/^(\d{4}-\d{2}-\d{2}) (\d)/,"$1T$2");
+  if(utc&&/^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(s))s+="Z";
+  const t=Date.parse(s);
+  return isNaN(t)?null:{t,clock:/\d:\d\d/.test(s)};
+}
+const find=(o,k,d=0)=>{if(!o||typeof o!=="object"||d>8)return null;if(!Array.isArray(o)&&o[k]!=null)return o[k];for(const x of Object.values(o)){const y=find(x,k,d+1);if(y!=null)return y;}return null;};
+const geoOf=o=>{const a=+find(o,"latitude"),b=+find(o,"longitude");return a&&b&&Math.abs(a)<=90&&Math.abs(b)<=180?[+a.toFixed(5),+b.toFixed(5)]:null;};
+// layout of a file with every value left out, safe to share for a fix
+function shape(root){const go=(n,d)=>Array.isArray(n)?(n.length?["list of "+n.length,go(n[0],d+1)]:"empty list"):n&&typeof n==="object"?(d>9?"...":Object.fromEntries(Object.entries(n).slice(0,25).map(([k,v])=>[/^[A-Za-z_ ]{1,32}$/.test(k)&&!/ with /i.test(k)?k:"(key hidden)",go(v,d+1)]))):n===null?"null":typeof n;return JSON.stringify(go(root,0),null,1).slice(0,4000);}
+const rec=(time,text,src,kind,who,thread)=>({t:time?time.t:null,clock:!!(time&&time.clock),text:(text||"").trim(),src,kind,who:who||null,thread:thread||null});
+
+function fromJSON(root,name){
+  const out=[],low=name.toLowerCase();
+  let src=/instagram/.test(low)?"Instagram":/facebook/.test(low)?"Facebook":/threads/.test(low)?"Threads":/tiktok|user_data/.test(low)?"TikTok":/tweet|twitter/.test(low)?"X":"Import";
+  const first=(o,ks)=>{for(const k of ks)if(o[k]!=null&&typeof o[k]!=="object"&&o[k]!=="")return o[k];return null;};
+  const metaSrc=()=>src==="Import"?(/inbox|message_\d/.test(low)?"Messages":"Instagram"):src;
+  function walk(n,path){
+    if(Array.isArray(n)){for(const x of n)walk(x,path);return;}
+    if(!n||typeof n!=="object")return;
+    if(n.tweet||(n.full_text&&n.created_at)){
+      const w=n.tweet||n;const text=w.full_text||w.text||"";
+      out.push(rec(toTime(w.created_at),text,"X",/^RT @/.test(text)?"share":w.in_reply_to_status_id?"comment":"post"));return;
+    }
+    if(Array.isArray(n.messages)){
+      const tg=n.messages.some(m=>m&&(m.date_unixtime||m.from_id));
+      for(const m of n.messages){
+        if(!m)continue;
+        if(m.messageCreate){walk(m,path);continue;}
+        if(tg){ if(m.type&&m.type!=="message")continue; if(m.forwarded_from)continue;
+          const tx=Array.isArray(m.text)?m.text.map(p=>typeof p==="string"?p:p.text||"").join(""):m.text||"";
+          out.push(rec(toTime(m.date_unixtime||m.date),tx,"Telegram","message",m.from||"Unknown",n.name||name));
+        }else if(m.sender_name||m.senderName){
+          out.push(rec(toTime(m.timestamp_ms||m.timestamp),m.share&&!m.content?"":fixMeta(m.content||m.text||""),metaSrc(),"message",fixMeta(m.sender_name||m.senderName),name));
+        }
+      }
+      return;
+    }
+    if(n.string_map_data){
+      // labels are translated into the account's language, so fall back on position
+      const d=n.string_map_data,all=Object.values(d),c=d.Comment||(/comment/.test(low)&&all.find(x=>x&&x.value&&!x.timestamp&&!x.href));
+      if(c&&c.value)out.push(rec(toTime((all.find(x=>x&&x.timestamp)||{}).timestamp),fixMeta(c.value),"Instagram","comment"));
+      return;
+    }
+    if(Array.isArray(n.label_values)){
+      const flat=[],dig=(a,k)=>{for(const l of Array.isArray(a)?a:[]){if(!l||typeof l!=="object")continue;const lab=l.label||l.title||k||"";if(l.value||l.timestamp_value)flat.push({lab,v:l.value,t:l.timestamp_value});dig(l.dict,lab);dig(l.vec,lab);}};dig(n.label_values);
+      const time=toTime(n.timestamp||(flat.find(x=>x.t)||{}).t);
+      if(/lik/.test(low)){if(time)out.push(rec(time,"",metaSrc(),"like"));return;}
+      const mine=/comment|post|reel|stor|thread/.test(low);
+      const f=flat.find(x=>x.v&&/^(comment|caption|text)$/i.test(x.lab))||(mine&&flat.find(x=>x.v&&!/^https?:/.test(x.v)&&!/^(url|name|username|owner|media owner)$/i.test(x.lab)));
+      if(f)out.push(rec(time,fixMeta(f.v),metaSrc(),/comment/i.test(f.lab+low)?"comment":"post"));
+      return;
+    }
+    if(n.string_list_data){
+      if(/lik/i.test(low+path))for(const s of n.string_list_data)if(s.timestamp)out.push(rec(toTime(s.timestamp),"","Instagram","like"));
+      return;
+    }
+    if(n.messageCreate){const m=n.messageCreate;out.push(rec(toTime(m.createdAt),m.text||"","X","message",String(m.senderId||"Unknown"),name));return;}
+    if(n.timestamp&&Array.isArray(n.data)){
+      const at0=out.length;
+      for(const d of n.data){
+        if(d.comment)out.push(rec(toTime(d.comment.timestamp||n.timestamp),fixMeta(d.comment.comment||""),"Facebook","comment"));
+        else if(typeof d.post==="string")out.push(rec(toTime(n.timestamp),fixMeta(d.post),"Facebook","post"));
+        else if(d.reaction)out.push(rec(toTime(n.timestamp),"","Facebook","like"));
+      }
+      const pl=find(n.attachments,"place");
+      if(pl&&(pl.name||pl.coordinate)){if(out.length===at0)out.push(rec(toTime(n.timestamp),"","Facebook","post"));
+        const q=out[out.length-1];if(pl.name)q.text=(q.text+"\n[checked in at "+fixMeta(pl.name)+"]").trim();const g=geoOf(pl);if(g)q.geo=g;}
+      return;
+    }
+    if(Array.isArray(n.media)&&n.media.length&&(n.creation_timestamp||n.media[0].creation_timestamp)){
+      out.push(rec(toTime(n.creation_timestamp||n.media[0].creation_timestamp),fixMeta(n.title||n.media[0].title||""),metaSrc(),"post"));const g=geoOf(n.media);if(g)out[out.length-1].geo=g;return;
+    }
+    const dt=n.Date||(src==="TikTok"&&n.date);
+    if(dt){
+      const txt=n.Comment||n.comment;
+      if(txt)out.push(rec(toTime(dt,true),txt,"TikTok","comment"));
+      else if(/VideoList/i.test(path)&&!/brows|favou?rite|like|watch|shar|delet/i.test(path))out.push(rec(toTime(dt,true),n.Title||n.title||"","TikTok","post"));
+      else if(/like/i.test(path))out.push(rec(toTime(dt,true),"","TikTok","like"));
+      if(txt||/VideoList|like|brows|watch|login/i.test(path))return;
+    }
+    const tk=first(n,["created_at","createdAt","creation_timestamp","timestamp","timestamp_ms","published","publishedAt","datetime","date","time","created_utc"]);
+    const tx=first(n,["text","caption","body","content","message","post","comment","title"]);
+    if(tk!=null&&typeof tx==="string"&&toTime(tk)){
+      const w=first(n,["author","sender","from","user","username"]);
+      out.push(rec(toTime(tk),fixMeta(tx),src,"post",typeof w==="string"?w:null,name));return;
+    }
+    if(tk==null&&path===""&&Array.isArray(root)&&typeof tx==="string"&&Object.keys(n).length<=3){out.push(rec(null,fixMeta(tx),src,"post"));return;}
+    for(const k in n)walk(n[k],path+"/"+k);
+  }
+  walk(root,"");
+  return out;
+}
+
+const WA=/^[\u200e\u200f\ufeff]*\[?(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap]\.?\s?m\.?)?\]?\s*(?:[-–]\s*)?([^:]{1,60}?):\s(.*)$/i;
+function fromWhatsApp(text,name){
+  const lines=text.split(/\r?\n/),hits=[];let a12=false,b12=false,cur=null;
+  for(const l of lines){
+    const m=WA.exec(l);
+    if(m){if(+m[1]>12)a12=true;if(+m[2]>12)b12=true;cur={m,text:m[9]};hits.push(cur);}
+    else if(cur&&!/^[\u200e\ufeff]*\[?\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4},?\s+\d{1,2}:\d{2}/.test(l))cur.text+="\n"+l;
+  }
+  const mdy=b12&&!a12;
+  return hits.filter(h=>!/omitted>?$|^<Media|This message was deleted|You deleted this/i.test(h.text.trim())).map(({m,text})=>{
+    const d=+(mdy?m[2]:m[1]),mo=+(mdy?m[1]:m[2])-1;let y=+m[3];if(y<100)y+=2000;
+    let H=+m[4];const ap=(m[7]||"").toLowerCase()[0];if(ap==="p"&&H<12)H+=12;if(ap==="a"&&H===12)H=0;
+    return rec({t:+new Date(y,mo,d,H,+m[5],+(m[6]||0)),clock:true},text,"WhatsApp","message",m[8].replace(/[\u200e\u200f\u202a-\u202e]/g,"").trim(),name);
+  });
+}
+
+const DATE=/^\s*(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})|(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*\.?,?\s+(\d{4})|([a-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4}))(?:[\sT,|]+(?:at\s+)?(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]m)?)?\s*[|:,\-–—]*\s*/i;
+function readDate(l){
+  const m=DATE.exec(l);if(!m)return null;
+  let y,mo,d;
+  if(m[1]){y=+m[1];mo=m[2]-1;d=+m[3];}
+  else if(m[4]){y=+m[6];if(y<100)y+=2000;d=+m[4];mo=m[5]-1;if(mo>11){[d,mo]=[+m[5],m[4]-1];}}
+  else if(m[7]){y=+m[9];mo=MON[m[8].toLowerCase()];d=+m[7];}
+  else{y=+m[12];mo=MON[m[10].toLowerCase()];d=+m[11];}
+  if(mo==null||mo<0||mo>11||d<1||d>31)return null;
+  let H=12,M=0;const clock=m[13]!=null;
+  if(clock){H=+m[13];M=+m[14];const ap=(m[15]||"").toLowerCase();if(ap==="pm"&&H<12)H+=12;if(ap==="am"&&H===12)H=0;if(H>23||M>59)return null;}
+  return {time:{t:+new Date(y,mo,d,H,M),clock},rest:l.slice(m[0].length)};
+}
+function fromPaste(text){
+  const lines=text.split(/\r?\n/);
+  if(lines.some(l=>readDate(l))){
+    const out=[];let cur=null;
+    for(const l of lines){const d=readDate(l);
+      if(d){cur={time:d.time,text:d.rest};out.push(cur);}
+      else if(cur)cur.text+="\n"+l; else if(l.trim()){cur={time:null,text:l};out.push(cur);}}
+    return out.map(o=>rec(o.time,o.text,"Pasted","post")).filter(r=>r.text||r.t);
+  }
+  const blocks=/\n\s*\n/.test(text)?text.split(/\r?\n\s*\r?\n/):lines;
+  return blocks.filter(b=>b.trim()).map(b=>rec(null,b,"Pasted","post"));
+}
+function csvRows(s){
+  const rows=[];let r=[],c="",q=false;
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+    else if(ch==='"')q=true;else if(ch===","){r.push(c);c="";}
+    else if(ch==="\n"){r.push(c);rows.push(r);r=[];c="";}
+    else if(ch!=="\r")c+=ch;}
+  if(c||r.length){r.push(c);rows.push(r);}
+  return rows;
+}
+function fromCSV(text,name){
+  const rows=csvRows(text.replace(/^\ufeff/,""));if(rows.length<2)return [];
+  const head=rows[0].map(x=>x.trim().toLowerCase());
+  const find=re=>head.findIndex(x=>re.test(x));
+  const di=find(/date|time|created|published/),xi=find(/^(body|text|content|caption|comment|message|tweet|post|comment text|share commentary|sharecommentary)$/),ti=find(/^title$/);
+  if(xi<0&&ti<0)return [];
+  const reddit=head.includes("subreddit"),src=reddit?"Reddit":/share|linkedin/i.test(name)?"LinkedIn":"Import";
+  return rows.slice(1).filter(r=>r.length>1).map(r=>{
+    let tx=[ti>=0?r[ti]:"",xi>=0?r[xi]:""].filter(Boolean).join("\n");
+    if(/^\{"text":/.test(tx)){try{tx=JSON.parse(tx).text;}catch(e){}}
+    return rec(di>=0?toTime(r[di],reddit):null,tx,src,/comment/i.test(name)?"comment":"post");
+  });
+}
+function parseText(text,name){
+  const low=name.toLowerCase();text=text.replace(/^\ufeff/,"");
+  if(/^\s*<(!doctype|html)/i.test(text))throw Error("This is an HTML export. Ask the app for the JSON version of your data instead.");
+  if(low.endsWith(".js"))text=text.replace(/^[^=]*=\s*/,"");
+  if(/^\s*[\[{]/.test(text)){let j=null;try{j=JSON.parse(text);}catch(e){if(/\.jso?n?$/.test(low))throw Error("The JSON in this file is damaged or cut short.");}if(j)return fromJSON(j,name);}
+  if(low.endsWith(".csv")){const r=fromCSV(text,name);if(r.length)return r;}
+  if(text.split(/\r?\n/,60).filter(l=>WA.test(l)).length>=2)return fromWhatsApp(text,name);
+  return fromPaste(text).map(r=>(r.src=low==="pasted"?"Pasted":"Import",r));
+}
+
+async function unzip(blob,onEntry){
+  const u8=async(a,b)=>new DataView(await blob.slice(a,b).arrayBuffer());
+  const tailAt=Math.max(0,blob.size-65557),tail=await u8(tailAt,blob.size);let e=-1;
+  for(let i=tail.byteLength-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw Error("This zip file is damaged or incomplete.");
+  let size=tail.getUint32(e+12,true),off=tail.getUint32(e+16,true);const u64=(d,p)=>Number(d.getBigUint64(p,true));
+  if(off===0xffffffff||size===0xffffffff){if(e<20||tail.getUint32(e-20,true)!==0x07064b50)throw Error("This zip could not be read. Unzip it first and pick the files.");
+    const z=u64(tail,e-12),zz=await u8(z,z+56);size=u64(zz,40);off=u64(zz,48);}
+  const cd=await u8(off,off+size),td=new TextDecoder();
+  for(let p=0;p+46<=cd.byteLength&&cd.getUint32(p,true)===0x02014b50;){
+    const method=cd.getUint16(p+10,true);let cs=cd.getUint32(p+20,true),us=cd.getUint32(p+24,true),lo=cd.getUint32(p+42,true);const nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true);
+    for(let q=p+46+nl;q+4<=p+46+nl+xl;){const id=cd.getUint16(q,true),ln=cd.getUint16(q+2,true);if(id===1){let w=q+4;if(us===0xffffffff){us=u64(cd,w);w+=8;}if(cs===0xffffffff){cs=u64(cd,w);w+=8;}if(lo===0xffffffff)lo=u64(cd,w);}q+=4+ln;}
+    const name=td.decode(new Uint8Array(cd.buffer,p+46,nl));p+=46+nl+xl+cl;
+    if(!/\.(json|js|csv|txt)$/i.test(name)||us>8e7)continue;
+    if(/(^|\/)(ads|advert|login|security|device|follow|contact|search|logged|preferences|profile_info|manifest|ip-audit|block|mute|saved|deleted-)/i.test(name))continue;
+    const lh=await u8(lo,lo+30),st=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);
+    let part=blob.slice(st,st+cs);
+    if(method===8)part=await new Response(part.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+    else if(method!==0)continue;
+    onEntry(name,await part.text());
+  }
+}
+const keyOf=r=>r.src+"|"+r.t+"|"+r.text;
+
+// ---------- rhythm ----------
+const dow=d=>(d.getDay()+6)%7;
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+const block=(h,len,want)=>{let b=null;for(let s=0;s<24;s++){let v=0;for(let i=0;i<len;i++)v+=h[(s+i)%24];if(!b||want(v,b.v))b={s,v};}return b;};
+function rhythm(all){
+  const dated=all.filter(r=>r.t).sort((a,b)=>a.t-b.t),tm=dated.filter(r=>r.clock);
+  const R={dated:dated.length,n:tm.length};
+  if(!dated.length)return R;
+  const t0=dated[0].t,t1=dated[dated.length-1].t;R.from=t0;R.to=t1;
+  const weeks=Math.max(1,(t1-t0)/(7*DAY));R.perWeek=dated.length/weeks;R.weeks=weeks;
+  const monday=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-dow(d));return +d;};
+  R.series=[];{let c=new Date(monday(t1));const m=new Map();for(const r of dated){const k=monday(r.t);m.set(k,(m.get(k)||0)+1);}
+    for(let i=0;i<26&&+c>=monday(t0);i++){R.series.unshift({t:+c,n:m.get(+c)||0});c.setDate(c.getDate()-7);}}
+  const recent=dated.filter(r=>r.t>t1-30*DAY).length/(30/7),older=dated.filter(r=>r.t<=t1-30*DAY);
+  if(t1-t0>75*DAY&&older.length>5){const o=older.length/((t1-30*DAY-t0)/(7*DAY));R.trend=recent/o-1;}
+  const gaps=[];for(let i=1;i<dated.length;i++)gaps.push({g:dated[i].t-dated[i-1].t,a:dated[i-1].t,b:dated[i].t});
+  if(gaps.length)R.longest=gaps.reduce((x,y)=>y.g>x.g?y:x);
+  if(tm.length<2)return R;
+  R.heat=DAYS.map(()=>Array(24).fill(0));R.hours=Array(24).fill(0);R.days=Array(7).fill(0);
+  for(const r of tm){const d=new Date(r.t);R.heat[dow(d)][d.getHours()]++;R.hours[d.getHours()]++;R.days[dow(d)]++;}
+  // sessions: activity with less than 30 minutes between items
+  const ses=[];for(const r of tm){const l=ses[ses.length-1];if(l&&r.t-l.e<=30*6e4){l.e=r.t;l.n++;}else ses.push({s:r.t,e:r.t,n:1});}
+  R.sessions=ses.length;R.burst=tm.length?ses.filter(s=>s.n>1).reduce((a,s)=>a+s.n,0)/tm.length:0;
+  R.gap=median(ses.slice(1).map((s,i)=>s.s-ses[i].e));
+  const n=tm.length,p=block(R.hours,3,(a,b)=>a>b),q=block(R.hours,6,(a,b)=>a<b);
+  R.peak={s:p.s,share:p.v/n};
+  // widen ties so the quiet window sits in the middle of the real gap
+  let ties=[];for(let s=0;s<24;s++){let v=0;for(let i=0;i<6;i++)v+=R.hours[(s+i)%24];if(v===q.v)ties.push(s);}
+  let best=[ties[0]];for(const s of ties){const run=[s];while(run.length<24&&ties.includes((run[run.length-1]+1)%24))run.push((run[run.length-1]+1)%24);if(run.length>best.length)best=run;}
+  const qs=best[best.length>>1];R.quiet={s:qs,share:q.v/n};
+  if(n>=30&&q.v/n<.06){const mid=(qs+3)%24;let shift=4-mid;if(shift>12)shift-=24;if(shift<-12)shift+=24;
+    const off=-new Date(t1).getTimezoneOffset()/60;let g=off+shift;if(g>14)g-=24;if(g<-12)g+=24;R.tz={guess:g,real:off};}
+  // slots: how many past weeks had something in this weekday+hour
+  const slot=new Map();for(const r of tm){const d=new Date(r.t),k=dow(d)*24+d.getHours();if(!slot.has(k))slot.set(k,new Set());slot.get(k).add(monday(r.t));}
+  const wk=new Set();for(let c=new Date(monday(tm[0].t));+c<=t1;c.setDate(c.getDate()+7))wk.add(+c);
+  R.slots=[...slot].map(([k,s])=>({d:k/24|0,h:k%24,hit:s.size,of:wk.size,rate:s.size/wk.size})).sort((a,b)=>b.rate-a.rate).slice(0,3);
+  // honest check: learn from the first 70%, test on the last 30%
+  if(n>=40){const cut=Math.floor(n*.7),hh=Array(24).fill(0);tm.slice(0,cut).forEach(r=>hh[new Date(r.t).getHours()]++);
+    const top=new Set(hh.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1]));
+    const test=tm.slice(cut);R.predict={hit:test.filter(r=>top.has(new Date(r.t).getHours())).length/test.length,n:test.length};}
+  return R;
+}
+
+// ---------- writing ----------
+const FUNC="the a an and or but if so because though although while of to in on at by for with from about into over after before is are was were be been am do does did have has had will would can could should may might must not no yes this that these those it its i me my mine we us our you your he him his she her they them their what which who when where why how all any some more most much many just only very too also then than there here now still even again hai hain ho hoon hun tha thi ka ki ke ko se mein main mai par aur ya nahi nhi kya ye yeh wo woh bhi to tou koi kuch jo ap aap tum hum mera meri mere apna apni".split(" ");
+const FS=new Set(FUNC);
+const ROMAN=new Set("hai hain hoon hun tha thi thay ka ki ke ko se mein mai aur nahi nhi nai kya kia ye yeh wo woh bhi tou koi kuch aap ap tum hum mera meri mere apna apni apne yar yaar bhai acha accha theek thik bohat bohot bahut kyun kyu kaise kaisa kahan kab abhi phir fir sab log dil zindagi pyar mohabbat dost raha rahi rahe karo karna karta karti kar gaya gayi gaye liye wala wali wale jab tak agar lekin magar kabhi hamesha insha allah alhamdulillah masha waqt baat baatein roz aaj kal subah raat shaam ghar chai".split(" "));
+// Roman Urdu has no fixed spelling, so compare a simplified form: zabardast, zabardasst, khushi, khushee
+const sk=w=>w.replace(/ee/g,"i").replace(/oo/g,"u").replace(/(ay|ai|ei|ey|ae)/g,"e").replace(/(.)\1+/g,"$1").replace(/w/g,"v").replace(/q/g,"k").replace(/ph/g,"f").replace(/(.)h$/,"$1");
+const AMB=new Set("main mere log jab par ho hum se ko the ka ki ke kal sab dil dost wala meri mera bhi kab tab agar yar roz chai".split(" "));
+const words=s=>(s.replace(/https?:\/\/\S+/g," ").replace(/[@#][\p{L}\p{N}_]+/gu," ").replace(/’/g,"'").match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}]+)*/gu)||[]);
+const EMO=/\p{Extended_Pictographic}(?:\ufe0f|\p{Emoji_Modifier}|\u200d\p{Extended_Pictographic})*/gu;
+const MISS="recieve definately alot seperate untill tommorow tommorrow beleive wich becuase realy thier goverment enviroment occured begining truely arguement neccessary wierd freind".split(" ");
+const count=a=>{const m=new Map();for(const x of a)m.set(x,(m.get(x)||0)+1);return m;};
+const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n);
+function profile(texts){ // character trigrams plus function words
+  const m=new Map();let n=0;
+  for(const t of texts){const s=" "+t.toLowerCase().replace(/https?:\/\/\S+|[@#]\S+/g," ").replace(/\s+/g," ")+" ";
+    for(let i=0;i<s.length-2;i++){const g=s.substr(i,3);m.set(g,(m.get(g)||0)+1);n++;}}
+  for(const k of m.keys())m.set(k,Math.sqrt(m.get(k)/(n||1)));
+  return m;
+}
+const cos=(a,b)=>{let s=0;for(const [k,v] of a)if(b.has(k))s+=v*b.get(k);return s;}; // sqrt frequencies, so this runs 0 to 1
+function voice(items){
+  const V={n:items.length};if(!items.length)return V;
+  const T=items.map(r=>r.text),W=T.map(words),flat=W.flat(),low=flat.map(w=>w.toLowerCase());
+  V.words=flat.length;if(!V.words)return V;
+  V.perPost=median(W.map(w=>w.length));
+  const sents=T.flatMap(t=>t.replace(/https?:\/\/\S+/g,"").split(/[.!?…؟۔\n]+/)).map(s=>words(s).length).filter(Boolean);
+  V.sent=sents.reduce((a,b)=>a+b,0)/(sents.length||1);
+  V.long=flat.filter(w=>w.length>=7).length/flat.length;
+  {const w=100;let s=0,c=0;for(let i=0;i+w<=low.length;i+=w){s+=new Set(low.slice(i,i+w)).size/w;c++;}V.variety=c?s/c:null;}
+  const pct=f=>T.filter(f).length/T.length;
+  const habit=[
+    ["Leaves off the final full stop",pct(t=>/[\p{L}\p{N}]\s*$/u.test(t))],
+    ["Starts posts in lowercase",pct(t=>/^\s*[a-z]/.test(t))],
+    ["Uses trailing dots (... or ..)",pct(t=>/\.\.|…/.test(t))],
+    ["Stacks marks (!! or ?!)",pct(t=>/[!?]{2,}/.test(t))],
+    ["Shouts a word in CAPS",pct(t=>/\b[A-Z]{4,}\b/.test(t))],
+    ["Stretches words (sooo, yesss)",pct(t=>/([a-z])\1\1/i.test(t.replace(/https?:\S+|www\S*/g,"")))],
+    ["Uses emoji",pct(t=>(EMO.lastIndex=0,EMO.test(t)))],
+    ["Uses hashtags",pct(t=>/#[\p{L}\p{N}_]+/u.test(t))],
+    ["Tags people",pct(t=>/(^|\s)@\w+/.test(t))],
+    ["Drops the apostrophe (dont, cant)",pct(t=>/\b(dont|cant|wont|didnt|isnt|doesnt|ive|youre|thats)\b/i.test(t))],
+    ["Uses text spelling (u, ur, pls)",pct(t=>/\b(u|ur|pls|plz|thx|bcz|coz|idk|tbh|lol|btw|gonna|wanna)\b/i.test(t))],
+    ["Puts a space before punctuation",pct(t=>/\p{L} [,.!?]/u.test(t))],
+    ["Asks a question",pct(t=>/[?؟]/.test(t))]];
+  V.habits=habit.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  V.emoji=top(count(T.flatMap(t=>t.match(EMO)||[])),8);
+  V.typos=top(count(low.filter(w=>MISS.includes(w))),6);
+  let ur=0,ro=0;const RS=new Set([...ROMAN].filter(w=>w.length>3&&!AMB.has(w)).map(sk));
+  for(const p of W){const l=p.map(x=>x.toLowerCase()),sure=l.filter(w=>(ROMAN.has(w)&&!AMB.has(w))||(w.length>3&&RS.has(sk(w)))).length;
+    for(const w of l){if(/[\u0600-\u06ff]/.test(w))ur++;else if(ROMAN.has(w)&&!AMB.has(w)||(w.length>3&&RS.has(sk(w)))||(sure&&AMB.has(w)))ro++;}}
+  V.lang={urdu:ur/low.length,roman:ro/low.length};
+  // phrases repeated in at least 3 separate posts
+  const uniq=[...new Set(T.map(t=>words(t).join(" ").toLowerCase()))],g=new Map();
+  uniq.forEach((t,i)=>{const l=t.split(" ");for(let k=2;k<=5;k++)for(let j=0;j+k<=l.length;j++){const s=l.slice(j,j+k);if(s.every(x=>FS.has(x))||(k===2&&s.some(x=>FS.has(x))))continue;const key=s.join(" ");if(!g.has(key))g.set(key,new Set());g.get(key).add(i);}});
+  const ph=[...g].filter(x=>x[1].size>=3).sort((a,b)=>b[1].size-a[1].size||b[0].length-a[0].length),kept=[];
+  for(const [p,set] of ph.slice(0,400)){ // skip pieces of a phrase already listed
+    const pw=p.split(" ");if(kept.some(([q,qs])=>pw.some(w=>!FS.has(w)&&q.split(" ").includes(w))&&[...set].filter(i=>qs.has(i)).length>=set.size*.7))continue;
+    kept.push([p,set]);if(kept.length>=10)break;}
+  const keep=kept.map(([p,set])=>[p,set.size]);
+  V.phrases=keep;
+  // can your accounts be linked by style?
+  const by={};for(const r of items)(by[r.src]=by[r.src]||[]).push(r.text);
+  const ok=Object.keys(by).filter(k=>words(by[k].join(" ")).length>=300&&by[k].length>=6);
+  if(ok.length>1){
+    const half={};for(const k of ok)half[k]=[profile(by[k].filter((_,i)=>i%2)),profile(by[k].filter((_,i)=>!(i%2)))];
+    V.links=[];
+    for(let i=0;i<ok.length;i++)for(let j=i+1;j<ok.length;j++){const A=half[ok[i]],B=half[ok[j]];
+      const self=(cos(A[0],A[1])+cos(B[0],B[1]))/2,cross=(cos(A[0],B[0])+cos(A[0],B[1])+cos(A[1],B[0])+cos(A[1],B[1]))/4;
+      V.links.push({a:ok[i],b:ok[j],score:Math.min(1,cross/self)});}
+  }
+  return V;
+}
+
+// ---------- interests and attitude ----------
+const TOPICS={
+ "Fitness and combat sports":"gym workout training pushups pullups deadlift squat bench protein cardio muscle mma boxing jiu bjj karate judo taekwondo sparring kickboxing marathon fitness calisthenics wrestling",
+ "Security and hacking":"osint hacking hacker cybersecurity infosec pentest pentesting malware phishing exploit vulnerability recon firewall kali termux ctf encryption vpn bugbounty wireshark nmap",
+ "Tech and coding":"python javascript code coding programming developer github software linux app android laptop server debugging algorithm ai chatgpt robotics arduino",
+ "Writing and books":"novel book books writing writer author chapter manuscript reading library publisher wattpad kindle draft plot kitab",
+ "Poetry":"poetry poem poet shayari ghazal verse nazm sher iqbal faiz ghalib",
+ "Faith":"allah quran prayer salah namaz islam ramadan eid mosque masjid dua hadith alhamdulillah inshallah mashallah hussain ali karbala muharram church bible god hindu temple",
+ "Military and aviation":"army navy soldier commando ssg officer regiment aircraft pilot flying jet runway navigation military missile tactical airforce fauj fauji drone",
+ "Politics and news":"election government parliament minister politics political policy protest vote opposition democracy senate economy inflation",
+ "Cricket and sport":"cricket psl babar innings wicket batting bowling football messi ronaldo match goal league stadium tennis basketball",
+ "Gaming":"gaming gamer pubg valorant minecraft playstation xbox steam fortnite gta controller",
+ "Film, shows and music":"movie film series episode netflix drama actor cinema song songs music album guitar concert playlist singer",
+ "Food and tea":"chai tea coffee biryani karahi food cooking recipe restaurant breakfast dinner burger pizza nihari dessert",
+ "Travel and outdoors":"travel trip mountains hiking hunza skardu naran murree trek beach camping flight passport tourist sunset",
+ "Study and exams":"exam exams study studying university semester lecture assignment degree css syllabus professor class thesis notes",
+ "Business and money":"business startup client clients investment stocks crypto bitcoin marketing sales brand freelance freelancing revenue profit",
+ "Art and photography":"photography camera painting drawing sketch canvas artist portrait design editing lens gallery",
+ "Cars and bikes":"car bike engine honda toyota yamaha drift motorcycle civic ride torque mechanic",
+ "History":"history empire ottoman mughal ancient war battle century civilization archaeology partition"};
+const TSETS=Object.entries(TOPICS).map(([k,v])=>[k,new Set(v.split(" "))]);
+const S=s=>new Set(s.split(" "));
+const POS=S("good great love loved happy best beautiful amazing proud grateful thankful blessed win won excited enjoy enjoyed fun nice awesome perfect peace calm hope smile laugh glad strong success alhamdulillah mashallah acha accha zabardast khush khushi mubarak shukriya behtareen fantastic wonderful brilliant favourite favorite");
+const NEG=S("bad sad hate hated angry worst terrible awful tired sick lost fail failed failure pain hurt alone lonely broken cry annoying annoyed upset fear scared worried stress stressed anxious boring useless ugly wrong problem pareshan dukh dard bura ghussa thak horrible disappointed regret miserable exhausted");
+const ANG=S("hate angry idiot idiots stupid pathetic disgusting shame liar liars clown trash garbage fools fool coward cowards hypocrite hypocrites bakwas ghussa jahil bewaqoof ridiculous nonsense furious");
+const HEDGE=/\b(maybe|perhaps|i think|i guess|probably|not sure|might|kind of|sort of|shayad|i feel like|possibly)\b/i;
+const CERT=/\b(always|never|definitely|obviously|clearly|must|certainly|absolutely|no doubt|period|everyone knows|zaroor|guaranteed|without question)\b/i;
+const DRIVE=/\b(discipline|goal|goals|grind|focus|hard work|consistency|never give up|improve|progress|achieve|mission|mehnat|push(ing)? (myself|harder)|level up|stronger|no excuses)\b/i;
+const THANK=/\b(thank|thanks|thankful|grateful|shukriya|jazakallah|appreciate|congrats|congratulations|mubarak|proud of you|well done)\b/i;
+const HUMOR=/\b(lol|lmao|haha+|hehe+|rofl)\b|😂|🤣/i;
+const WHY=/\b(why|wonder|wondering|meaning|think about|realise|realize|reflect|purpose|sochta|sochti|kyun)\b/i;
+const RP=new Set("acha achi zabardast khush khushi mubarak shukriya behtareen pyar pyara pyari mohabbat maza mazay mazedar khoobsurat shandar sukoon umeed kamyab kamyabi aala lajawab".split(" ").map(sk));
+const RN=new Set("bura buri dard dukh dukhi pareshan pareshani ghussa thak gham mushkil masla nafrat akela akeli tanha udaas rona afsos bekar ganda zulm takleef bezar bakwas jhoot jhoota jahil barbad nuqsan tension".split(" ").map(sk));
+const UP=S("اچھا اچھی خوش خوشی زبردست محبت پیار شکریہ مبارک الحمدللہ سکون بہترین کامیاب خوبصورت امید"),UN=S("برا بری دکھ درد پریشان غصہ مشکل نفرت اکیلا تنہا اداس افسوس بیکار ظلم تکلیف جھوٹ");
+const RA=new Set("bakwas ghussa jahil bewaqoof ghatiya kameena manhoos lanat jhoota".split(" ").map(sk));
+const EP=/❤|😍|🥰|😊|😁|🎉|🙌|💪|😇|🤩|👏/u,EN=/😡|😠|🤬|💔|😞|😔|😢|😩|😤|😒|🙄|🤦/u;
+const OPEN=/^\W*(oh |ah |well )?(great|wow|nice|wonderful|fantastic|perfect|lovely|amazing|brilliant|thanks|wah|kya baat|mubarak)\b/i;
+const BADCTX=/power cut|load ?shedding|bijli|traffic|delay|cancell?ed|crash|broke|error|\bbill\b|queue|blocked|no (internet|signal|wifi|light)|wifi (is )?(down|gone)|stuck|flat tyre|late again|down again|fined|pani nahi/i;
+let TAUGHT=new Map();
+const NEGW=/^(not|no|never|nahi|nhi|nahin|nai|na|mat|without|hardly|نہیں|\w+n't|dont|cant|isnt|wasnt|didnt|wont)$/;
+function toneOf(t){
+  const c=t.replace(/’/g,"'").replace(/can'?t wait|never give up|not bad|no worries/gi," great ").replace(/\b(problem solved|pain free)\b/gi," great ");
+  const w=words(c).map(x=>x.toLowerCase());let p=0,n=0,ang=false,k=1;
+  w.forEach((x,i)=>{if(/^(but|lekin|magar|however)$/.test(x)){k=2;return;}
+    const q=x.length>3?sk(x):x,tt=TAUGHT.get(x);
+    let v=tt==="pos"?1:tt==="neg"||tt==="ang"?-1:tt?0:POS.has(x)||UP.has(x)||(x.length>3&&RP.has(q))?1:NEG.has(x)||ANG.has(x)||UN.has(x)||(x.length>3&&RN.has(q))?-1:0;
+    if(tt==="ang"||(!tt&&(ANG.has(x)||(x.length>3&&RA.has(q)))))ang=true;
+    if(!v)return;
+    if([w[i-1],w[i-2]].some(y=>NEGW.test(y||""))||/^(nahi|nhi|nahin|nai|نہیں)$/.test(w[i+1]||""))v=-v;
+    v>0?p+=k:n+=k;});
+  if(EP.test(t))p+=1;if(EN.test(t))n+=1;
+  const sarc=OPEN.test(t)&&(BADCTX.test(t)||/🙄|🤦|😒|just what i needed|\s\/s\b/i.test(t));
+  if(sarc)return {p,n,s:-1,ang,sarc};
+  return {p,n,s:p>n?1:n>p?-1:0,ang};
+}
+function mind(items,gone){
+  const M={n:items.length};if(!items.length)return M;
+  const N=items.length,X=items.map(r=>({r,w:new Set(words(r.text).map(x=>x.toLowerCase()).concat((r.text.match(/#[\p{L}\p{N}_]+/gu)||[]).map(x=>x.slice(1).toLowerCase()))),tone:toneOf(r.text)}));
+  M.topics=TSETS.map(([name,set])=>{const own=[...TAUGHT].filter(x=>x[1]===name).map(x=>x[0]);if(own.length)set=new Set([...set,...own]);const hit=X.filter(x=>[...x.w].some(w=>set.has(w)));
+    const seen=count(hit.flatMap(x=>[...x.w].filter(w=>set.has(w))));
+    return {name,n:hit.length,share:hit.length/N,words:top(seen,4).map(x=>x[0]),hot:hit.filter(x=>x.tone.ang||x.tone.s<0).length,ex:hit.sort((a,b)=>b.r.text.length-a.r.text.length).slice(0,2).map(x=>x.r)};
+  }).filter(t=>t.n>=Math.min(2,N)&&!gone.has("topic:"+t.name)).sort((a,b)=>b.n-a.n);
+  M.top=top(count(X.flatMap(x=>[...x.w].filter(w=>w.length>3&&!FS.has(w)&&!ROMAN.has(w)&&!/^\d+$/.test(w)))),14).filter(x=>x[1]>1);
+  M.tags=top(count(items.flatMap(r=>r.text.match(/#[\p{L}\p{N}_]+/gu)||[]).map(x=>x.toLowerCase())),8);
+  M.tone={pos:X.filter(x=>x.tone.s>0).length/N,neg:X.filter(x=>x.tone.s<0).length/N};
+  const sig=(name,f,means)=>{const h=X.filter(f);return {name,means,share:h.length/N,n:h.length,ex:h.slice(0,2).map(x=>x.r)};};
+  M.signals=[
+    sig("Positive wording",x=>x.tone.s>0,"upbeat, shares wins"),
+    sig("Negative wording",x=>x.tone.s<0,"vents or points out problems"),
+    sig("Talks in absolutes",x=>CERT.test(x.r.text),"sure of opinions"),
+    sig("Leaves room for doubt",x=>HEDGE.test(x.r.text),"careful, open to being wrong"),
+    sig("Goal and discipline talk",x=>DRIVE.test(x.r.text),"driven, self-improving"),
+    sig("Thanks or praises others",x=>THANK.test(x.r.text),"warm, credits people"),
+    sig("Harsh words",x=>x.tone.ang,"easy to pull into an argument"),
+    sig("Sarcasm",x=>x.tone.sarc,"dry, says the opposite of what is meant"),
+    sig("Jokes",x=>HUMOR.test(x.r.text),"uses humour"),
+    sig("Asks why, reflects",x=>WHY.test(x.r.text),"thoughtful, curious")].filter(s=>s.n).sort((a,b)=>b.share-a.share);
+  const low=items.flatMap(r=>words(r.text).map(x=>x.toLowerCase())),c=re=>low.filter(w=>re.test(w)).length;
+  M.focus={i:c(/^(i|me|my|mine|myself|i'm|i've|i'll|main|mein|mera|meri|mere)$/),we:c(/^(we|us|our|ours|we're|hum|hamara|hamari|hamare)$/),you:c(/^(you|your|yours|you're|tum|aap|ap|tumhara)$/)};
+  const parts=[["Morning 5 to 12",5,12],["Afternoon 12 to 17",12,17],["Evening 17 to 22",17,22],["Night 22 to 5",22,29]];
+  M.byTime=parts.map(([name,a,b])=>{const h=X.filter(x=>x.r.clock&&(()=>{let k=new Date(x.r.t).getHours();if(k<5)k+=24;return k>=a&&k<b;})());return {name,n:h.length,pos:h.filter(x=>x.tone.s>0).length/(h.length||1),neg:h.filter(x=>x.tone.s<0).length/(h.length||1)};}).filter(x=>x.n>=8);
+  return M;
+}
+
+// ---------- clues in text ----------
+const CITIES="Islamabad,Rawalpindi,Lahore,Karachi,Peshawar,Quetta,Multan,Faisalabad,Sialkot,Gujranwala,Gujrat,Sargodha,Bahawalpur,Hyderabad,Abbottabad,Murree,Skardu,Hunza,Gilgit,Naran,Swat,Chitral,Muzaffarabad,Mirpur,Jhelum,Attock,Taxila,Wah,Kasur,Okara,Sahiwal,Jhang,Mianwali,Chakwal,Sukkur,Larkana,Gwadar,Mardan,Kohat,Dubai,Abu Dhabi,Sharjah,Doha,Riyadh,Jeddah,Makkah,Mecca,Madinah,Medina,Karbala,Najaf,Istanbul,Ankara,London,Manchester,Birmingham,Paris,Berlin,New York,Toronto,Sydney,Kuala Lumpur,Delhi,Mumbai,Kabul,Tehran,Mashhad,Baghdad".split(",");
+const CITY=new RegExp("\\b("+CITIES.join("|")+")\\b","gi");
+const SPOT=/((?:[A-Z][\p{L}&.'-]*\s+){1,4}(?:University|College|School|Academy|Hospital|Clinic|Mall|Market|Bazaar|Cafe|Café|Restaurant|Hotel|Masjid|Mosque|Park|Road|Street|Town|Colony|Stadium|Gym|Airport|Cantt|Station|Tower|Plaza|Library|Office))\b/gu;
+const AREA=/\b((?:sector|phase|block|street|house)\s*(?:no\.?|#)?\s*(?:[A-Z]-?\d{1,2}(?:\/\d)?|\d{1,4}))\b/gi;
+const ATP=/\b(?:at|in|near|outside|reached|visiting)\s+((?:[A-Z][\p{L}'-]{2,})(?:\s+[A-Z][\p{L}'-]+){0,3})/gu;
+const NOTP=/^(Allah|Ramadan|Ramzan|Eid|Muharram|January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|English|Urdu|Islam|God|The|This|That|My|Python|Sha\w*)\b/;
+const title=x=>x.trim().replace(/\s+/g," ").toLowerCase().replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase());
+function clues(items){
+  const kinds=[
+    ["Places","Shows your town, your spots and where you travel.",t=>{const a=[...t.matchAll(SPOT)].map(m=>m[1].replace(/^(The|My|At|In|Near|From|Just|Our)\s+/,"")),b=[...t.matchAll(CITY)].map(m=>m[1]),c=[...t.matchAll(AREA)].map(m=>m[1]),d=[...t.matchAll(ATP)].map(m=>m[1]).filter(x=>!NOTP.test(x)&&!a.some(y=>y.includes(x)||x.includes(y)));return [...a,...b,...c,...d].map(title);}],
+    ["People around you","Names and tags let someone map your circle, then reach you through them.",t=>[...[...t.matchAll(/(?:^|\s)(@[\w.]{2,})/g)].map(m=>m[1].toLowerCase().replace(/\.$/,"")),...[...t.matchAll(/\b(?:[Ww]ith|[Bb]rother|[Ss]ister|[Ff]riend|[Cc]ousin|[Uu]ncle|[Bb]hai|[Dd]r\.?|[Ss]ir)\s+([A-Z][a-z]{2,})\b/g)].map(m=>m[1]).filter(x=>!NOTP.test(x))]],
+    ["Clock times you mention","Fixes when you are somewhere, even if the post goes up later.",t=>[...t.matchAll(/\b(\d{1,2}(?::\d{2})?\s?(?:am|pm))\b/gi)].map(m=>m[1].toLowerCase().replace(/\s/g,""))],
+    ["Things that date or place a post","Weather, sun, power cuts and matches can be checked against public records to narrow down a city and an hour.",t=>[...t.matchAll(/\b(rain(?:ing)?|barish|snow(?:ing)?|fog|smog|hailstorm|thunderstorm|load ?shedding|power cut|sunset|sunrise|earthquake|fireworks|azan|adhan|traffic jam|road closed|roadblock)\b/gi)].map(m=>m[1].toLowerCase())],
+    ["Links and other accounts","Each one is a door to another profile.",t=>[...t.matchAll(/\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+(?:com|net|org|io|me|pk|app|co|gg|ly|tv|be|dev|info))(?:\/[\w.@-]+)?/gi)].filter(m=>!/@$/.test(t.slice(0,m.index))).map(m=>m[0].replace(/^https?:\/\/(www\.)?/i,"").toLowerCase())]];
+  return kinds.map(([name,why,f])=>{const m=new Map();for(const r of items)for(const k of new Set(f(r.text))){if(!m.has(k))m.set(k,[]);m.get(k).push(r);}
+    return {name,why,rows:[...m].map(([k,ev])=>{const tm=ev.filter(r=>r.clock);let when=null;
+      if(tm.length>=3){const c=count(tm.map(r=>{const x=new Date(r.t).getHours();return x<5?"at night":x<12?"in the morning":x<17?"in the afternoon":x<22?"in the evening":"at night";}));const [w,n]=top(c,1)[0];if(n/tm.length>=.6)when="mostly "+w;}
+      return {k,n:ev.length,when,ev:[...ev].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,3)};}).sort((a,b)=>b.n-a.n)};}).filter(x=>x.rows.length);
+}
+// ---------- hidden photo data (EXIF) ----------
+function exif(buf){
+  const u=new Uint8Array(buf);let p=-1;
+  for(let i=0;i<u.length-14;i++)if(u[i]===69&&u[i+1]===120&&u[i+2]===105&&u[i+3]===102&&!u[i+4]&&!u[i+5]&&((u[i+6]===73&&u[i+7]===73)||(u[i+6]===77&&u[i+7]===77))){p=i+6;break;}
+  if(p<0)for(let i=0;i<u.length-16;i++)if(u[i]===101&&u[i+1]===88&&u[i+2]===73&&u[i+3]===102&&(u[i+4]===73||u[i+4]===77)){p=i+4;break;} // PNG
+  const o={};if(p<0)return o;
+  const v=new DataView(buf,p),le=u[p]===73,SZ=[0,1,1,2,4,8,1,1,2,4,8,4,8];
+  const ifd=at=>{const m={};try{const n=v.getUint16(at,le);for(let i=0;i<n;i++){const e=at+2+i*12,tag=v.getUint16(e,le),ty=v.getUint16(e+2,le),c=v.getUint32(e+4,le),len=(SZ[ty]||1)*c,q=len>4?v.getUint32(e+8,le):e+8;if(len>4096)continue;
+      if(ty===2){let s="";for(let j=0;j<c;j++){const ch=v.getUint8(q+j);if(!ch)break;s+=String.fromCharCode(ch);}m[tag]=s.trim();}
+      else if(ty===5){m[tag]=[];for(let j=0;j<c;j++)m[tag].push(v.getUint32(q+j*8,le)/v.getUint32(q+j*8+4,le));}
+      else if(ty===3)m[tag]=v.getUint16(q,le);else if(ty===4)m[tag]=v.getUint32(q,le);}}catch(e){}return m;};
+  let a={};try{a=ifd(v.getUint32(4,le));}catch(e){return o;}
+  const x=a[0x8769]?ifd(a[0x8769]):{},g=a[0x8825]?ifd(a[0x8825]):{};
+  o.device=[a[0x10f],a[0x110]].filter(Boolean).join(" ")||undefined;o.software=a[0x131]||undefined;o.taken=x[0x9003]||a[0x132]||undefined;
+  o.owner=[a[0x13b],x[0xa430]].filter(Boolean).join(", ")||undefined;o.serial=x[0xa431]||undefined;
+  const d=(t,ref,neg)=>Array.isArray(t)&&t.length===3?(t[0]+t[1]/60+t[2]/3600)*(ref===neg?-1:1):NaN;
+  const la=d(g[2],g[1],"S"),lo=d(g[4],g[3],"W");if(isFinite(la)&&isFinite(lo)&&(la||lo))o.gps=[+la.toFixed(6),+lo.toFixed(6)];
+  return JSON.parse(JSON.stringify(o));
+}
+// visible marks the person ticks: id, label, what it gives away, leak it feeds
+const MARKS=[["sign","Shop sign, billboard or road sign","A name plus a script is often enough to find the street.","place"],["land","Landmark, minaret, mountain or skyline","Lines up with map photos to show where you stood.","place"],["window","View from a window or roof","The angle can point to your building and floor.","place"],["road","Poles, road paint, kerbs or paving","Style changes by country and city.","place"],["shadow","Sharp outdoor shadows","Length and direction give the time of day.","place"],
+ ["plate","Number plate","Ties a vehicle to you.","doc"],["paper","Document, ticket, parcel label or card","Names, addresses, booking codes and barcodes.","doc"],["code","QR code or barcode","Can be scanned straight from the photo.","doc"],["keys","Keys","A clear photo can be enough to copy one.","doc"],
+ ["uniform","Uniform, badge, lanyard or unit patch","Shows employer, rank or unit.","work"],["logo","School or university logo","Answers a common recovery question.","school"],["screen","Phone or laptop screen","Open tabs, notifications, wifi names.","device"],["reflect","Reflection in glass, eyes or metal","Shows the room or person behind the camera.","place"],
+ ["body","Tattoo, scar or birthmark","Matches you across accounts with no face shown.","body"],["wear","Same watch, ring, jacket or shoes","Links photos from separate accounts.","body"],["face","Faces of family or friends","Puts them on the map too.","family"],["value","Expensive items","Shows what is worth taking.","money"]];
+const PLEAK={gps:["Exact location on photos and posts",3,"Turn off location in the camera app and remove places from old posts. Post the clean copy HPM makes."],place:["Place clues in photos",2,"Crop or blur signs, views and reflections before posting."],doc:["Plates, papers or codes in photos",3,"Cover them with a solid block. Blur can sometimes be undone."],body:["Marks that identify you",1,"Keep tattoos and favourite items off any account you want separate."]};
+function photoLeaks(ph){const out={};
+  const put=(id,p,why)=>{const L=out[id]=out[id]||new Map();L.set(p.id,(L.get(p.id)||{p,w:[]}));L.get(p.id).w.push(why);};
+  for(const p of ph){if(p.meta.gps)put("gps",p,"GPS "+p.meta.gps.join(", "));if(p.meta.serial||p.meta.owner)put("body",p,"camera serial or owner name in the file");for(const [k,l,,leak] of MARKS)if(p.marks.includes(k))put(leak,p,l.toLowerCase());}
+  const res={};for(const id in out)res[id]=[...out[id].values()].map(({p,w})=>({t:p.t,clock:false,src:"Photo",pid:p.id,text:p.name+": "+w.join("; ")}));return res;}
+
+// ---------- threat map ----------
+const luhn=s=>{let a=0;[...s].reverse().forEach((c,i)=>{let d=+c;if(i%2){d*=2;if(d>9)d-=9;}a+=d;});return a%10===0;};
+const LEAKS=[
+ ["phone","Phone number",3,/(?:\+92|0092|\b0)[\s-]?3\d{2}[\s-]?\d{7}\b|\+\d{1,3}[\s-]?\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}\b/,"Delete these posts. Move bank and email codes from SMS to an authenticator app."],
+ ["email","Email address",2,/[\w.+-]+@[\w-]+\.[a-z]{2,}/i,"Use a separate public address and keep your login address off every profile."],
+ ["id","ID, card or bank number",3,t=>/\b\d{5}-\d{7}-\d\b|\bPK\d{2}[A-Z]{4}\d{16}\b/.test(t)||(t.match(/\b(?:\d[ -]?){15,16}\b/g)||[]).some(x=>{const d=x.replace(/\D/g,"");return d.length>=15&&luhn(d);}),"Delete now and tell the bank if a card or account number was visible."],
+ ["birth","Birthday or age",2,/\b(my (birthday|bday|b'day)|birthday to me|born on|i turned \d{2}|turning \d{2}|meri (birthday|salgirah))\b/i,"Hide the year at least. Never use a birthday as a PIN or a recovery answer."],
+ ["home","Where you live",3,/\b(my (house|flat|apartment|street|hostel|neighbou?rhood)|i live (in|at|near)|house (no|number|#)|street (no|number|#|\d)|mera ghar|mere ghar|ghar ke pa+s|sector [a-z]-?\d+|near my (home|house))\b|maps\.app\.goo\.gl|goo\.gl\/maps|\b\d{1,2}\.\d{4,}\s*,\s*\d{1,3}\.\d{4,}\b/i,"Remove street, sector and map links. Naming a big city is usually enough."],
+ ["live","Where you are right now",3,/\b(just (reached|landed|arrived)\b(?! (a|an|my|the) (new |first |big |dream )?(client|job|deal|contract|role|goal|gig|interview|kick|punch))|right now (at|in)|currently (at|in)|(i'?m|i am) (here )?at (the|my) (?!limit|best|worst|lowest|highest|peak|happiest|end|point|wits|mercy|stage|age)|checked in at|sitting (at|in) (the|my|this)|abhi .{0,20}(pohnch|pahunch))/i,"Post after you leave the place, never while you are there."],
+ ["travel","Travel plans",2,/\b(flying to|leaving for|on my way to|travell?ing to|trip to|heading to|out of town|(ja|jaa) rah[aie])\b/i,"Share the trip once you are back home."],
+ ["routine","Daily routine",2,/\b(every (single )?(morning|evening|night|day|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend)|as usual|as always|usual (spot|place|time)|my regular|(before|after) (the )?(gym|office|class|fajr|work)|roz(ana)?)\b/i,"Drop times and places from habit posts. Change your route or hour now and then."],
+ ["family","Family and partner",2,/\b(my (wife|husband|girlfriend|boyfriend|fianc[eé]e?|mother|mom|mum|father|dad|sister|brother|son|daughter|kids|cousin|uncle|aunt|best friend)|(meri|mere|mera) (ammi|behan|biwi|abbu|bhai|beta|beti|walid|walida)|ammi|abbu)\b/i,"Keep names and faces of family out. Agree on a code word for urgent money or help calls."],
+ ["work","Work and duties",2,/\b(my (boss|office|company|unit|client|clients|colleague|colleagues|commander|manager|team lead)|our (office|client|clients|server|network|unit)|at work|posted (to|at) |cantt|night shift|on duty)\b/i,"Leave out client names, tools in use, shift hours and unit or office locations."],
+ ["school","Recovery question answers",2,/\b(my (old |first )?(school|college|university|teacher|pet|cat|dog)|my first (car|phone|bike|job)|maiden name|born and raised|childhood (friend|home)|grew up in|i studied (at|in))\b/i,"Give false recovery answers and keep them in a password manager."],
+ ["device","Devices and software",1,/\b((my|new|this) (phone|laptop|iphone|pixel|macbook|router|samsung|pc)|pixel \d|iphone \d|galaxy s\d|windows 1[01]|using termux)\b/i,"Fine in general. Avoid exact versions and screenshots showing notifications or open tabs."],
+ ["money","Money and valuables",2,/\b(my (salary|savings|bank)|got paid|jazzcash|easypaisa|account number|just bought|bought (a|my) new|new (car|bike|watch))\b/i,"Wait before showing a purchase and never show it next to your home."],
+ ["low","Low moments shared",2,/\b(i (feel|felt) (so )?(alone|lonely|empty|lost)|nobody (cares|understands)|can'?t sleep|so tired of|heartbroken|i miss (you|her|him))\b/i,"Nothing wrong with sharing these. Choose who sees them, since strangers can use them to get close to you."]];
+const ATTACKS=[
+ ["Account takeover","Someone resets your passwords or moves your SIM to their phone",["phone","email","id","birth","school","doc"]],
+ ["Targeted phishing","A message written just for you, sent when you are likely to click",["email","phone","work","device","money","interests"]],
+ ["Being found in person","Someone works out where you will be and when",["home","live","routine","rhythm","travel","gps","place"]],
+ ["Empty home","Someone knows you are away and what is inside",["home","travel","live","money","gps"]],
+ ["Someone posing as you","A fake account or call that sounds like you",["voice","family","birth","work"]],
+ ["Emotional manipulation","A stranger builds trust fast using what moves you",["family","low","hooks","interests"]],
+ ["Linking your accounts","Someone ties a private account back to your public name",["style","rhythm","voice","body"]]];
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36);};
+function threats(items,R,V,M,dismissed,photos,recs){
+  const ex=[],PL=photoLeaks(photos);
+  const geo=recs.filter(x=>x.geo).map(x=>({t:x.t,clock:x.clock,src:x.src,of:x.text,text:(x.text?x.text.slice(0,80)+" ":"")+"[location in export: "+x.geo.join(", ")+"]"}));if(geo.length)PL.gps=[...(PL.gps||[]),...geo];
+  for(const [id,name,sev,test,fix] of LEAKS){
+    const hits=items.filter(r=>(typeof test==="function"?test(r.text):test.test(r.text))&&!dismissed.has(id+hash(r.text)));
+    if(PL[id])hits.push(...PL[id].filter(r=>!dismissed.has(id+hash(r.text))));
+    if(hits.length)ex.push({id,name,sev,fix,n:hits.length,ev:hits.sort((a,b)=>(b.t||0)-(a.t||0))});
+  }
+  for(const id in PLEAK)if(PL[id]){const ev=PL[id].filter(r=>!dismissed.has(id+hash(r.text)));if(ev.length)ex.push({id,name:PLEAK[id][0],sev:PLEAK[id][1],fix:PLEAK[id][2],n:ev.length,ev});}
+  const add=(id,name,sev,why,fix)=>ex.push({id,name,sev,why,fix,n:1,ev:[]});
+  if(R.n>=30&&R.peak.share>=.4)add("rhythm","Predictable hours",2,`${Math.round(R.peak.share*100)}% of your activity falls in one 3 hour window.`,"Schedule some posts for random hours so the pattern breaks up.");
+  if(V.links){const l=V.links.filter(x=>x.score>=.9);if(l.length)add("style","Accounts sound alike",2,l.map(x=>`${x.a} and ${x.b}: ${Math.round(x.score*100)}% match`).join(". ")+".","For any account you keep separate, change sentence length, emoji, punctuation and posting hours.");}
+  if(V.phrases&&V.phrases.filter(p=>p[1]>=3).length>=2)add("voice","Copyable catchphrases",1,"You repeat phrases like "+V.phrases.slice(0,3).map(p=>`"${p[0]}"`).join(", ")+".","Tell close people that a message in your style is no proof it came from you.");
+  if(M.topics&&M.topics.length>=2)add("interests","Clear interests",1,"Easy bait topics: "+M.topics.slice(0,3).map(t=>t.name.toLowerCase()).join(", ")+".","Be slow with links, invites and job offers on exactly these topics.");
+  if(M.topics){const h=M.topics.filter(t=>t.hot>=3&&t.hot/t.n>=.3).sort((a,b)=>b.hot-a.hot);if(h.length)add("hooks","Topics that set you off",2,"You turn negative most often on "+h.slice(0,3).map(t=>t.name.toLowerCase()).join(", ")+".","When a stranger brings these up, wait ten minutes before you answer.");}
+  ex.sort((a,b)=>b.sev-a.sev||b.n-a.n);
+  const have=new Set(ex.map(e=>e.id));
+  const at=ATTACKS.map(([name,what,need])=>({name,what,need,got:need.filter(x=>have.has(x))})).filter(a=>a.got.length).sort((a,b)=>b.got.length/b.need.length-a.got.length/a.need.length);
+  const hi=ex.filter(e=>e.sev===3).length,md=ex.filter(e=>e.sev===2).length;
+  const level=hi>=2?"High":hi||md>=4?"Raised":md?"Moderate":ex.length?"Low":"None found";
+  return {ex,at,level,hi,md};
+}
+function analyse(all,dismissed,photos,taught){
+  TAUGHT=new Map((taught||[]).map(x=>[x.w,x.as]));dismissed=dismissed||new Set();
+  const recs=all.filter(x=>!x.del);photos=(photos||[]).filter(x=>!x.del);
+  const items=recs.filter(r=>r.text&&r.kind!=="like"&&r.kind!=="share");
+  const R=rhythm(recs),V=voice(items),M=mind(items,dismissed);
+  return {R,V,M,C:clues(items),T:threats(items,R,V,M,dismissed,photos,recs),n:recs.length,items:items.length};
+}
+
+// ---------- made-up sample so you can look around ----------
+function sample(){
+  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+  const A=["Gym done before work. Discipline beats mood, no excuses","new chapter finished at last... this novel is eating my nights","just reached the airport, trip to Skardu finally happening!!","Chai and code. Best part of my day ☕","why do people share fake news without reading it? pathetic","Every morning same track same 5k. Consistency is everything 💪","my sister got her degree today, so proud ❤️","reading a book about the Ottoman navy, history is wild","Honestly the election debate was garbage. Liars everywhere","debugging python at 1am, pray for me 😂","sunset from my street in sector G-11 tonight 🌅","my new laptop is here, just bought it after saving for months","boxing sparring today, lost two rounds but learned a lot","can't sleep again... mind keeps running","maybe I should start a podcast, not sure yet","Alhamdulillah for everything. Eid with family is the best","thanks everyone for the birthday wishes, I turned 27 today 🎉","policy makers never listen, stupid decisions again","end of the day you only compete with yourself","end of the day you only compete with your old self, focus on progress","trust the process... stronger every week 💪","trust the process... one page a day and the book gets done","if anyone needs a laptop repaired call me on 0300 0000000","after gym chai at the usual spot with the boys","rain in Islamabad since 6am, F-9 Park looks like Skardu","coffee with Bilal at Centaurus Mall, @bilal.example pays next time"];
+  const B=["this drama episode was sooo good, no spoilers pls 😂","end of the day it's just football, relax guys","trust the process... our team will win the league","that match was garbage, stupid referee again!!","Chai break ☕ best feeling after a long day","why does everyone hate the new album? i love it","yaar kya match tha, zabardast innings 💪","can't believe the actor said that lol"];
+  const out=[],end=new Date();end.setHours(0,0,0,0);
+  for(let d=150;d>0;d--){const n=rnd()<.22?0:rnd()<.6?1:2;for(let i=0;i<n;i++){const D=new Date(+end-d*DAY),late=rnd()<.68;D.setHours(late?20+Math.floor(rnd()*4):7+Math.floor(rnd()*13),Math.floor(rnd()*60));const b=rnd()<.35;out.push(rec({t:+D,clock:true},pick(b?B:A),b?"Second account":"Main account","post"));}}
+  return out;
+}
+const samplePhotos=()=>[{id:'s1',name:'roof-chai.jpg',t:Date.now()-9*DAY,meta:{gps:[33.6844,73.0479],device:'Example Phone 5',taken:'2026:12:14 17:12:08'},marks:['window','land']},{id:'s2',name:'gym-mirror.jpg',t:Date.now()-20*DAY,meta:{},marks:['sign','body','wear']}];
+return {shape,toneOf,TOPICS:Object.keys(TOPICS),MARKS,exif,samplePhotos,DAYS,DAY,HOUR,parseText,unzip,keyOf,analyse,sample,hash,readDate,words};
+})();
+if(typeof module!=="undefined")module.exports=E;
+</script>
+<script>"use strict";
+(() => {
+const $=s=>document.querySelector(s),pct=x=>Math.round(x*100)+"%",num=x=>x>=10?Math.round(x):Math.round(x*10)/10;
+function h(tag,attrs,...kids){const [t,...c]=tag.split(".");const n=document.createElement(t||"div");if(c.length)n.className=c.join(" ");
+  for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(k==="style")n.style.cssText=v;else n.setAttribute(k,v===true?"":v);}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n;}
+const NS="http://www.w3.org/2000/svg";
+const sv=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const i in a||{})n.setAttribute(i,a[i]);n.append(...k);return n;};
+const hr=x=>{x=((x%24)+24)%24;return (x%12||12)+(x<12?" am":" pm");};
+const span=(s,l)=>hr(s)+" to "+hr(s+l);
+const dt=t=>t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"no date";
+const dur=ms=>ms<36e5?Math.max(1,Math.round(ms/6e4))+" min":ms<1728e5?num(ms/36e5)+" hours":Math.round(ms/864e5)+" days";
+const plural=(n,w)=>n.toLocaleString("en")+" "+w+(n===1?"":"s");
+
+let photos=[],taught=[],Before=null,layout=null;const pics=new Map(),has=()=>recs.length||photos.length;
+let recs=[],gone=new Set(),A=null,tab="load",dirty=false,isSample=false,sel=null;
+let co="",installer=null;
+let K=null; // {key,salt} while unlocked. The password itself is never kept
+
+// ---------- vault: AES-256-GCM, key from passphrase ----------
+const canCrypt=!!(self.crypto&&crypto.subtle);
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s);};
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(p,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function newKey(p){const salt=crypto.getRandomValues(new Uint8Array(16));return {salt,key:await key(p,salt)};}
+async function seal(k){const iv=crypto.getRandomValues(new Uint8Array(12)),body=new TextEncoder().encode(JSON.stringify(isSample?{recs:[],gone:[],photos:[],taught,co}:{recs,gone:[...gone],photos,taught,co}));
+  return JSON.stringify({mirror:1,salt:b64(k.salt),iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k.key,body)))});}
+async function open_(s,p){const o=JSON.parse(s),salt=un64(o.salt),k=await key(p,salt),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(o.iv)},k,un64(o.ct));return {data:JSON.parse(new TextDecoder().decode(pt)),k:{key:k,salt}};}
+const idb=()=>new Promise((y,n)=>{const r=indexedDB.open("mirror-vault",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error);});
+async function store(op,val,id="vault"){const d=await idb();try{return await new Promise((y,n)=>{const tx=d.transaction("v",op==="get"?"readonly":"readwrite"),s=tx.objectStore("v"),r=op==="get"?s.get(id):op==="put"?s.put(val,id):s.delete(id);tx.oncomplete=()=>y(r.result);tx.onabort=tx.onerror=()=>n(tx.error);});}finally{d.close();}}
+
+// ---------- small pieces ----------
+let toastT;function say(m,bad){const t=$("#toast");t.textContent=m;t.className=bad?"on bad":"on";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",4500);}
+function dialog(title,body,buttons){return new Promise(res=>{const d=h("dialog",{},h("h3",{},title),body,h("div.row",{},buttons.map(([l,v,c])=>h("button."+(c||"ghost"),{type:"button",onclick:()=>{d.close();d.remove();res(typeof v==="function"?v():v);}},l))));
+  d.addEventListener("cancel",e=>{e.preventDefault();d.close();d.remove();res(null);});document.body.append(d);d.showModal();});}
+const card=(title,...k)=>h("section.card",{},title&&h("h2",{},title),k);
+const note=t=>h("p.note",{},t);
+const stat=(v,l)=>h("div.stat",{},h("b",{},v),h("span",{},l));
+const quote=r=>h("blockquote",{dir:"auto"},r.text.length>220?r.text.slice(0,220)+"…":r.text,h("small",{dir:"ltr"},r.src+", "+dt(r.t)));
+function bars(rows){const m=1;return h("div.bars",{},rows.map(r=>h("div.bar",{},h("div",{},h("span",{dir:"auto"},r.l),h("em",{},r.t)),h("i",{},h("u",{style:`width:${Math.max(1.5,r.v/m*100)}%`})),r.sub&&h("small",{},r.sub))));}
+const trust=n=>n<30?["Weak","Under 30 posts. Read this as a hint only."]:n<150?["Fair","Under 150 posts. Broad patterns hold, small ones may not."]:["Good","Enough posts for steady patterns."];
+function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=h("a",{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4);}
+function empty(){return h("div.empty",{},h("p",{},"Nothing to read yet."),h("button.gold",{onclick:()=>go("load")},"Add your posts"));}
+
+// ---------- loading ----------
+const dropSample=()=>{if(isSample){recs=[];photos=[];gone=new Set();isSample=false;}};
+async function add(list,label){
+  if(!K)return;
+  if(!list.length)return say("No posts found in that. Check the format notes below.",true);
+  const people=new Map();for(const r of list)if(r.who){if(!people.has(r.who))people.set(r.who,{n:0,th:new Set()});const p=people.get(r.who);p.n++;p.th.add(r.thread);}
+  if(people.size>1){
+    const rows=[...people].sort((a,b)=>b[1].th.size-a[1].th.size||b[1].n-a[1].n);
+    const s=h("select",{"aria-label":"Your name"},rows.map(([k,v])=>h("option",{value:k},`${k} (${v.n})`)));
+    const who=await dialog("Which one is you?",h("div",{},h("p",{},"These chats include other people. Their messages are thrown away and never analysed or saved."),s),[["Cancel",null],["This is me",()=>s.value,"gold"]]);
+    if(!who||!K)return;list=list.filter(r=>!r.who||r.who===who);
+  }
+  dropSample();
+  const have=new Set(recs.map(E.keyOf)),fixed=new Map(recs.filter(x=>x.del).map(x=>[E.keyOf(x),x]));let n=0,up=0;
+  for(const r of list){if(label)r.src=label;delete r.who;delete r.thread;if(!r.text&&!r.t)continue;const k=E.keyOf(r);if(fixed.has(k)){fixed.get(k).del=false;fixed.delete(k);up++;}if(have.has(k))continue;have.add(k);recs.push(r);n++;}
+  if(n||up)dirty=true;A=null;render();say(up?`${plural(up,"post")} you marked as deleted ${up===1?"is":"are"} still in this export.`:n?`Added ${plural(n,"item")}.`:"Those were already loaded.",!!up);
+}
+async function files(fs){
+  if(!K)return say("HPM locked while you were choosing. Unlock and pick the file again.",true);
+  const out=[],bad=[];layout=null;say("Reading…");
+  for(const f of fs){try{
+    const head=new Uint8Array(await f.slice(0,4).arrayBuffer());
+    if(head[0]===0x50&&head[1]===0x4b)await E.unzip(f,(n,t)=>{try{for(const r of E.parseText(t,/instagram|facebook|tiktok|twitter|threads/i.test(n)?n:f.name+"/"+n))out.push(r);}catch(e){bad.push(e.message);}});
+    else{const t=await f.text();if(/^\s*\{"mirror":1/.test(t)){await importVault(t);continue;}for(const r of E.parseText(t,f.name))out.push(r);}
+  }catch(e){bad.push(e.message);}}
+  if(bad.length&&!out.length)return say(bad[0],true);
+  if(!out.length)for(const f of fs)if(/\.jso?n?$/i.test(f.name)&&!/\.(mirror|hpm)$/.test(f.name))try{layout=f.name.replace(/[^\w.-]/g,"_")+"\n"+E.shape(JSON.parse((await f.text()).replace(/^[^\[{]*=\s*/,"")));render();}catch(e){}
+  if(out.length||!bad.length&&![...fs].some(f=>/\.(mirror|hpm)$/.test(f.name)))await add(out,$("#lab")?.value.trim());
+}
+const passBox=ph=>h("input",{type:"password",placeholder:ph,autocomplete:"off"});
+const weak=p=>p.length<12?"Use at least 12 characters.":new Set(p).size<6?"Too few different characters.":/password|qwerty|12345|abcde|iloveyou|pakistan/i.test(p)?"That contains a pattern attackers try first.":"";
+const grade=p=>{if(weak(p))return [1,weak(p)];const c=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(x=>x.test(p)).length,b=p.length+c*2;return b>=26?[4,"Strong"]:b>=20?[3,"Good"]:[2,"Fair. Longer is better."];};
+function meter(i){const bar=h("div.meter",{},[1,2,3,4].map(()=>h("i",{}))),t=h("small",{"aria-live":"polite"},"12 characters or more. Four random words work well.");
+  i.addEventListener("input",()=>{const [g,m]=i.value?grade(i.value):[0,"12 characters or more. Four random words work well."];bar.className="meter g"+g;t.textContent=m;});return [bar,t];}
+const showBtn=(...is)=>h("button.link",{type:"button",onclick:e=>{const on=is[0].type==="password";is.forEach(i=>i.type=on?"text":"password");e.target.textContent=on?"Hide":"Show";}},"Show");
+let saving=Promise.resolve(),warned=false;
+function flush(){return saving=saving.then(async()=>{if(!K||!dirty||isSample)return;dirty=false;try{await store("put",await seal(K));warned=false;}catch(e){dirty=true;if(!warned){warned=true;say("Could not save. Export a copy before you close HPM.",true);}}});}
+async function exportVault(){if(!has()||isSample)return;download("vault.hpm",await seal(K),"application/octet-stream");say("Encrypted copy sent to your downloads. It opens with your current password.");}
+async function importVault(t){const a=passBox("Password for this file"),v=await dialog("Open vault copy",h("div",{},h("p",{},"This replaces what is in HPM now."),a),[["Cancel",null],["Open",()=>a.value,"gold"]]);if(!v)return;
+  try{const o=await open_(t,v);if(!K)return;load(o.data);dirty=true;render();say("Vault copy opened.");}catch(e){say("Wrong password or damaged file.",true);}}
+async function changePass(){const a=passBox("Current password"),b=passBox("New password"),c=passBox("New password again"),v=await dialog("Change password",h("div",{},a,b,meter(b),c,showBtn(a,b,c)),[["Cancel",null],["Change",()=>[a.value,b.value,c.value],"gold"]]);
+  if(!v)return;if(weak(v[1]))return say(weak(v[1]),true);if(v[1]!==v[2])return say("The two new passwords did not match.",true);
+  await flush();try{await open_(await store("get"),v[0]);}catch(e){return say("Current password is wrong.",true);}
+  try{const k=await newKey(v[1]);if(!K)return;await saving;await store("put",await seal(k));K=k;say("Password changed. Old exported copies still use the old one.");}catch(e){say("Could not save the change. Your old password still works.",true);}}
+function load(o){recs=o.recs;photos=o.photos||[];taught=o.taught||[];co=o.co||"";pics.clear();gone=new Set(o.gone);A=null;isSample=false;dirty=false;}
+function clear(){co="";recs=[];photos=[];taught=[];pics.forEach(u=>URL.revokeObjectURL(u));pics.clear();gone=new Set();A=null;Before=null;layout=null;K=null;dirty=false;isSample=false;sel=null;$("#rep")?.remove();document.body.classList.remove("reporting");document.querySelectorAll("dialog").forEach(d=>d.remove());$("#toast").className="";$("#toast").textContent="";$("main").replaceChildren();}
+async function wipe(){const i=h("input",{placeholder:"Type ERASE",autocapitalize:"characters",autocomplete:"off"}),y=await dialog("Erase everything?",h("div",{},h("p",{},"This removes your password and every post, finding and setting saved in HPM. It cannot be undone."),i),[["Keep it",null],["Erase",()=>i.value.trim().toUpperCase(),"danger"]]);
+  if(y==null)return;if(y!=="ERASE")return say("Nothing erased. Type ERASE to confirm.",true);
+  dirty=false;await saving;try{await store("del");await store("del",null,"tries");}catch(e){return say("Could not erase. Restart the app and try again.",true);}clear();tab="load";gate();say("Erased.");}
+async function lock(auto){await flush();if(!K)return;if(dirty&&auto===true)return;if(dirty&&!await dialog("Not saved",h("p",{},"The last changes could not be saved. Lock anyway and lose them?"),[["Stay open",false],["Lock",true,"danger"]]))return;clear();tab="load";gate();}
+
+// ---------- pages ----------
+const P={
+load(){
+  const ta=h("textarea",{id:"paste",rows:6,placeholder:"2026-12-01 21:30 | First post\n2026-12-02 08:10 | Second post",dir:"auto"});
+  const fi=h("input",{type:"file",multiple:true,hidden:true,onchange:async e=>{await files([...e.target.files]);}});
+  const by={};for(const r of recs)by[r.src]=(by[r.src]||0)+1;
+  return [
+    has()?card("Loaded",h("div.stats",{},stat(recs.length.toLocaleString("en"),"items"),photos.length?stat(photos.length,"photos"):null,stat(Object.keys(by).length,"sources"),stat(isSample?"Sample":"Encrypted","status")),
+      h("ul.plain",{},Object.entries(by).map(([k,n])=>h("li",{},h("span",{dir:"auto"},k),h("em",{},plural(n,"item")),h("button.x",{"aria-label":"Remove "+k,onclick:()=>{recs=recs.filter(r=>r.src!==k);A=null;dirty=true;if(!recs.length&&isSample){photos=[];isSample=false;}render();}},"Remove")))),
+      h("button.gold.wide",{onclick:()=>go("rhythm")},"See the analysis")):null,
+    card(recs.length?"Add more":"Add your own posts",
+      h("label",{for:"lab"},"Account name (optional)"),h("input",{id:"lab",placeholder:"Public account, private account…"}),
+      note("Load two accounts under two names and HPM checks if they can be linked."),
+      h("button.gold.wide",{onclick:()=>fi.click()},"Choose files"),fi,
+      h("label",{for:"paste"},"Or paste posts"),ta,
+      h("button.ghost.wide",{onclick:()=>{const v=ta.value;if(!v.trim())return say("Paste something first.",true);let l;try{l=E.parseText(v,"pasted");}catch(e){return say(e.message,true);}add(l,$("#lab").value.trim());}},"Add pasted posts"),
+      note("Put a date and time at the start of each post. Without times there is no rhythm analysis."),
+      !has()&&h("button.link",{onclick:()=>{recs=E.sample();photos=E.samplePhotos();isSample=true;A=null;go("rhythm");}},"Look around with made-up posts first")),
+    layout?card("That file did not load",h("p",{},"Copy its layout and paste it to Claude to get it supported. Only the structure is copied, none of your words, names or numbers."),h("button.gold.wide",{onclick:()=>copy(layout)},"Copy file layout")):null,
+    card("Which file to use",h("dl",{},[["Instagram, Facebook, Threads","Download your information, format JSON. Pick the zip."],["X","Download an archive. Pick the zip or tweets.js."],["TikTok","Download your data, format JSON."],["Reddit","Data request. Pick posts.csv and comments.csv."],["WhatsApp","Open a chat, Export chat, without media."],["Telegram","Desktop app export, format JSON."],["Anything else","CSV or JSON with a date column and a text column."]].map(([a,b])=>[h("dt",{},a),h("dd",{},b)]))),
+    has()?card("Client report",h("p",{},"A clean page with your company name on it, ready to save as PDF."),h("button.gold.wide",{onclick:clientForm},"Make client report")):null,
+    card("Security",h("p",{},"Everything you add is encrypted and saved on this phone by itself. HPM locks after 5 minutes without a touch, or 2 minutes in the background."),
+      h("div.grid2",{},h("button.ghost",{onclick:()=>lock()},"Lock now"),h("button.ghost",{onclick:changePass},"Change password"),h("button.ghost",{disabled:!has()||isSample,onclick:exportVault},"Export copy"),h("button.ghost",{disabled:!has(),onclick:report},"Text report"),h("button.danger",{onclick:wipe},"Erase all")))];
+},
+rhythm(){const R=A.R;if(!R.dated)return [card("No dates found",note("Your posts loaded without dates, so there is no rhythm to read. Add dates or use an official export."))];
+  const out=[];
+  if(!R.heat)out.push(card("Dates only",note("These posts have dates but no clock times. Hour patterns need times.")));
+  else{
+    out.push(h("section.lead",{},h("p",{},"You are most active ",h("b",{},span(R.peak.s,3)),`. That window holds ${pct(R.peak.share)} of everything you do.`)));
+    // heatmap
+    const mx=Math.max(...R.heat.flat()),info=h("p.readout",{"aria-live":"polite"},"Tap a square to read it.");
+    const cell=(d,x)=>{const v=R.heat[d][x],c=h("button.cell",{style:`--v:${v?(.18+.82*v/mx).toFixed(2):0}`,"aria-label":`${E.DAYS[d]} ${hr(x)}, ${v}`});const f=()=>{document.querySelectorAll(".cell.on").forEach(n=>n.classList.remove("on"));c.classList.add("on");info.textContent=`${E.DAYS[d]} ${span(x,1)}: ${plural(v,"item")}`;};c.onclick=f;c.onpointerenter=f;return c;};
+    out.push(card("When you show up",h("div.heat",{},h("span",{}),E.DAYS.map(d=>h("span",{},d)),Array.from({length:24},(_,x)=>[h("span.hr",{},x%3?"":hr(x)),E.DAYS.map((_,d)=>cell(d,x))])),info,h("div.scale",{},"0",h("i",{}),mx+" items")));
+    out.push(card("Posting windows",h("dl.big",{},
+      h("dt",{},"Busiest"),h("dd",{},span(R.peak.s,3)+", "+pct(R.peak.share)),
+      h("dt",{},"Quietest"),h("dd",{},span(R.quiet.s,6)+", "+pct(R.quiet.share)+(R.n>=30&&R.quiet.share<.06?". Probably asleep.":"")),
+      R.gap!=null&&[h("dt",{},"Usual gap between sessions"),h("dd",{},dur(R.gap))],
+      R.longest&&[h("dt",{},"Longest silence"),h("dd",{},`${dur(R.longest.g)}, from ${dt(R.longest.a)}`)],
+      h("dt",{},"Posts in bursts"),h("dd",{},pct(R.burst)+" come within 30 minutes of another"))));
+    if(R.weeks>=3&&R.slots[0].hit>1)out.push(card("Where a watcher would expect you",bars(R.slots.map(s=>({l:`${E.DAYS[s.d]} ${span(s.h,1)}`,v:s.rate,t:`${s.hit} of ${s.of} weeks`}))),
+      R.predict&&h("p",{},`Test: I learned your six top hours from older activity, then checked the newest ${R.predict.n} items. ${pct(R.predict.hit)} landed inside them. Random posting would give 25%.`),
+      R.tz&&h("p",{},`From sleep hours alone an outsider would guess your clock is near UTC${R.tz.guess>=0?"+":""}${R.tz.guess}, give or take 2. Your phone says UTC${R.tz.real>=0?"+":""}${R.tz.real}.`)));
+  }
+  const m=Math.max(...R.series.map(s=>s.n),1),W=340,H=110,bw=Math.min(24,W/R.series.length),ro=h("p.readout",{},"Tap a bar to read it.");
+  const g=sv("svg",{viewBox:`0 0 ${W} ${H+4}`,role:"img","aria-label":"Items per week"});
+  g.append(sv("line",{x1:0,x2:W,y1:H,y2:H,class:"axis"}));
+  R.series.forEach((s,i)=>{const y=s.n/m*(H-14),x=i*bw,w=bw-2,r=Math.min(4,w/2,y);
+    if(s.n)g.append(sv("path",{d:`M${x},${H}V${H-y+r}Q${x},${H-y} ${x+r},${H-y}H${x+w-r}Q${x+w},${H-y} ${x+w},${H-y+r}V${H}Z`,class:"b"}));
+    const z=sv("rect",{x,y:0,width:bw,height:H,fill:"transparent"});const f=()=>{ro.textContent=`Week of ${dt(s.t)}: ${plural(s.n,"item")}`;};z.addEventListener("click",f);z.addEventListener("pointerenter",f);g.append(z);});
+  out.push(card("How often",h("div.stats",{},stat(num(R.perWeek),"per week"),stat(R.dated.toLocaleString("en"),"dated items"),R.trend!=null&&stat((R.trend>0?"+":"")+pct(R.trend),"last 30 days")),g,h("div.ends",{},h("span",{},dt(R.series[0].t)),h("span",{},"weekly")),ro));
+  return out;
+},
+voice(){const V=A.V;if(!V.words)return [card("No text found",note("Only likes or empty captions were loaded. Add posts or comments with words in them."))];
+  return [
+    h("section.lead",{},h("p",{},"Your posts run about ",h("b",{},plural(Math.round(V.perPost),"word")),`, with ${num(V.sent)} words to a sentence.`)),
+    card("Habits that give you away",V.habits.length?bars(V.habits.slice(0,9).map(([l,v])=>({l,v,t:pct(v)}))):note("No strong habits yet."),note("Share of your posts with each habit.")),
+    V.phrases.length?card("Phrases you repeat",h("ul.chips",{},V.phrases.map(([p,n])=>h("li",{dir:"auto"},p,h("em",{},n)))),note("Number of different posts using it.")):null,
+    card("Language and emoji",h("dl.big",{},h("dt",{},"Urdu or Arabic script"),h("dd",{},pct(V.lang.urdu)+" of words"),h("dt",{},"Roman Urdu"),h("dd",{},pct(V.lang.roman)+" of words"),
+      V.emoji.length?[h("dt",{},"Favourite emoji"),h("dd",{},V.emoji.map(([e,n])=>`${e} ${n}`).join("   "))]:null,
+      V.typos.length?[h("dt",{},"Repeat misspellings"),h("dd",{},V.typos.map(x=>x[0]).join(", "))]:null,
+      V.variety&&[h("dt",{},"Word variety"),h("dd",{},Math.round(V.variety*100)+" different words in every 100")],
+      h("dt",{},"Words of 7+ letters"),h("dd",{},pct(V.long)))),
+    card("Can your accounts be linked?",V.links?[bars(V.links.map(l=>({l:`${l.a} and ${l.b}`,v:l.score,t:pct(l.score),sub:l.score>=.9?"Very close. Style alone could tie them together.":l.score>=.75?"Some overlap.":"They read like different people."}))),note("100% means the two accounts are as alike as each is to itself. Topic affects this too, so treat it as a clue and not proof.")]:note("Load at least two accounts under different names, with about 300 words each."))];
+},
+mind(){const M=A.M;if(!M.n)return [card("No text found",note("Add posts with words in them."))];
+  const f=M.focus,ft=f.i+f.we+f.you||1;
+  return [
+    h("section.lead",{},h("p",{},portrait())),
+    card("Likely hobbies and interests",M.topics.length?h("div.bars",{},M.topics.slice(0,8).map(t=>h("details",{},h("summary",{},h("div.bar",{},h("div",{},h("span",{},t.name),h("em",{},plural(t.n,"post"))),h("i",{},h("u",{style:`width:${t.n/M.topics[0].n*100}%`})),h("small",{},t.words.join(", ")))),t.ex.map(quote),h("button.link",{onclick:()=>{gone.add("topic:"+t.name);A=null;dirty=!isSample;render();say("Removed. HPM will not count that topic.");}},"Not my interest")))):note("No topic came up twice."),M.tags.length?h("ul.chips",{},M.tags.map(([p,n])=>h("li",{dir:"auto"},p,h("em",{},n)))):null),
+    card("Attitude signals",M.signals.length?h("div.bars",{},M.signals.map(s=>h("details",{},h("summary",{},h("div.bar",{},h("div",{},h("span",{},s.name),h("em",{},pct(s.share))),h("i",{},h("u",{style:`width:${s.share*100}%`})),h("small",{},"Reads as: "+s.means))),s.ex.map(quote)))):note("No clear signals."),note("Tap a row for the posts behind it. This is word matching. It catches plain sarcasm like 'great, another power cut' but not dry humour.")),
+    card("Who you talk about",bars([{l:"I and me",v:f.i/ft,t:pct(f.i/ft)},{l:"We and us",v:f.we/ft,t:pct(f.we/ft)},{l:"You",v:f.you/ft,t:pct(f.you/ft)}])),
+    teach(),
+    M.byTime.length>1?card("Mood by time of day",h("table",{},h("tr",{},["","Posts","Positive","Negative"].map(x=>h("th",{},x))),M.byTime.map(b=>h("tr",{},h("td",{},b.name),h("td",{},b.n),h("td",{},pct(b.pos)),h("td",{},pct(b.neg)))))):null];
+},
+clues(){const C=has()&&A?A.C:[],nG=photos.filter(p=>p.meta.gps).length;
+  const pi=h("input",{type:"file",id:"pi",multiple:true,hidden:true,onchange:e=>addPhotos([...e.target.files])});
+  return [
+    has()?h("section.lead",{},h("p",{},nG?["Your photos hide ",h("b",{},plural(nG,"exact location")),". "]:null,C.length?`Your words give ${plural(C.reduce((a,c)=>a+c.rows.length,0),"clue")} to follow.`:"No clues in the text so far.")):null,
+    card("Check photos",h("p",{},"Add photos you posted or plan to post. HPM reads the hidden data. You tick what you can see and it works out what that gives away."),
+      h("button.gold.wide",{onclick:()=>pi.click()},"Choose photos"),pi,note("Pictures stay on this phone and are never saved, only the findings are. Big apps usually strip hidden data when you post, so test the original file too. Files sent as documents keep it.")),
+    ...photos.filter(p=>!p.del).map(photoCard),
+    ...C.map(c=>card(c.name,h("p.note",{style:"margin-top:0"},c.why),c.rows.slice(0,12).map(x=>h("details.leak",{},h("summary",{},h("b",{dir:"auto"},x.k),h("em",{},plural(x.n,"post")+(x.when?", "+x.when:""))),x.ev.map(quote))))),
+    C.length?note("Text clues come from patterns. Some will be wrong and some will be missed, mostly names in lowercase."):null];
+},
+threats(){const T=A.T,sev=["","Low","Medium","High"];
+  if(!T.ex.length)return [progress(),card("Nothing found",note("No known leak pattern matched. Add photos on the Clues page to check those too."))];
+  const L=T.ex,Rr=T.at,W=360,rh=40,HH=Math.max(L.length,Rr.length)*rh+8,ly=i=>8+rh*(i+.5)+(HH-8-L.length*rh)/2,ry=i=>8+rh*(i+.5)+(HH-8-Rr.length*rh)/2;
+  const g=sv("svg",{viewBox:`0 0 ${W} ${HH}`,role:"group","aria-label":"Map from leaks to attacks",class:"map"});
+  const on=(l,r)=>!sel||sel==="l"+l.id||sel==="r"+r.name;
+  L.forEach((l,i)=>Rr.forEach((r,j)=>{if(!r.got.includes(l.id))return;g.append(sv("path",{d:`M140,${ly(i)}C180,${ly(i)} 180,${ry(j)} 220,${ry(j)}`,class:"ln s"+l.sev+(sel?(on(l,r)?" hot":" dim"):"")}));}));
+  const node=(x,y,w,label,cls,k,lit)=>{const n=sv("g",{class:"nd "+cls+(sel&&!lit?" dim":""),tabindex:0,role:"button","aria-label":label},sv("rect",{x,y:y-16,width:w,height:32,rx:4}),sv("text",{x:x+10,y:y+4},label));const f=()=>{sel=sel===k?null:k;render(true);};n.addEventListener("click",f);n.addEventListener("keydown",e=>{if(e.key==="Enter")f();});g.append(n);};
+  const short={id:"ID or card number",live:"Location right now",school:"Recovery answers",interests:"Clear interests",voice:"Catchphrases",hooks:"Sore topics",style:"Matching style",gps:"Exact location",place:"Photo place clues",doc:"Papers in photos",body:"Identifying marks"};
+  L.forEach((l,i)=>node(0,ly(i),140,short[l.id]||l.name,"s"+l.sev,"l"+l.id,Rr.some(r=>r.got.includes(l.id)&&on(l,r))));
+  Rr.forEach((r,j)=>node(220,ry(j),140,r.name.replace("Emotional manipulation","Manipulation").replace("Being found in person","Found in person").replace("Linking your accounts","Accounts linked").replace("Someone posing as you","Impersonation"),"at","r"+r.name,L.some(l=>r.got.includes(l.id)&&on(l,r))));
+  return [
+    h("section.lead",{},h("p",{},"Exposure: ",h("b",{},T.level),`. ${plural(T.hi,"high risk leak")} and ${T.md} medium.`)),
+    progress(),
+    card("Threat map",h("div.ends",{},h("span",{},"What you give away"),h("span",{},"What it allows")),g,h("div.key",{},h("span.k3",{},"High"),h("span.k2",{},"Medium"),h("span.k1",{},"Low")),note("Tap a box to follow its lines.")),
+    card("What an attacker already has",bars(T.at.map(a=>({l:a.name,v:a.got.length/a.need.length,t:`${a.got.length} of ${a.need.length} pieces`,sub:a.what})))),
+    card("Fix these, worst first",T.ex.map(e=>h("details.leak",{},h("summary",{},h("span.tag.k"+e.sev,{},sev[e.sev]),h("b",{},e.name),e.ev.length?h("em",{},plural(e.n,"post")):null),e.why&&h("p",{},e.why),h("p.fix",{},e.fix),
+      e.ev.slice(0,8).map(r=>h("div",{},quote(r),h("div.row.l",{},h("button.link",{onclick:()=>markDone(r)},"I deleted this"),h("button.link",{onclick:()=>{gone.add(e.id+E.hash(r.text));A=null;dirty=!isSample;render(true);say("Marked as not a leak.");}},"Not a leak")))),e.ev.length>8?note(`${e.ev.length-8} more like this.`):null)))];
+}};
+function teach(){const w=h("input",{id:"tw",placeholder:"One word, any spelling you use",autocapitalize:"off"}),as=h("select",{"aria-label":"Meaning"},[["pos","Positive"],["neg","Negative"],["ang","Harsh"],["none","Ignore it"],...E.TOPICS.map(t=>[t,"Interest: "+t])].map(([v,l])=>h("option",{value:v},l)));
+  const name=v=>({pos:"positive",neg:"negative",ang:"harsh",none:"ignored"})[v]||v.toLowerCase();
+  return card("Teach it your words",h("p",{},"Slang or Roman Urdu it reads wrong? Add the word and what you mean by it."),h("label",{for:"tw"},"Word"),w,as,
+    h("button.ghost.wide",{onclick:()=>{const x=w.value.trim().toLowerCase();if(!x||/\s/.test(x))return say("Type one single word.",true);taught=taught.filter(y=>y.w!==x);taught.push({w:x,as:as.value});A=null;dirty=!isSample;render(true);say("Learned. Results updated.");}},"Add word"),
+    taught.length?h("ul.chips",{style:"margin-top:14px"},taught.map(t=>h("li",{},h("span",{dir:"auto"},t.w),h("em",{},name(t.as)),h("button.x",{"aria-label":"Remove "+t.w,onclick:()=>{taught=taught.filter(y=>y!==t);A=null;dirty=!isSample;render(true);}},"Remove")))):null);}
+// ---------- before and after ----------
+const gonePosts=()=>recs.filter(r=>r.del).length+photos.filter(p=>p.del).length;
+const tally=T=>({leaks:new Set(T.ex.flatMap(e=>e.ev.map(r=>r.pid||r.src+'|'+r.t+'|'+(r.of??r.text)))).size,hi:T.hi,md:T.md,pcs:T.at.reduce((a,x)=>a+x.got.length,0),level:T.level});
+function before(){if(!gonePosts())return null;return Before=Before||E.analyse(recs.map(r=>({...r,del:false})),gone,photos.map(p=>({...p,del:false})),taught).T;}
+function progress(){const B=before();if(!B)return null;const a=tally(B),b=tally(A.T);
+  return card("Before and after",h("table",{},h("tr",{},["","Before","Now"].map(x=>h("th",{},x))),[["Exposure",a.level,b.level],["Posts and photos leaking",a.leaks,b.leaks],["High risk leaks",a.hi,b.hi],["Medium leaks",a.md,b.md],["Pieces an attacker has",a.pcs,b.pcs]].map(x=>h("tr",{},x.map(y=>h("td",{},y))))),
+    note(`${plural(gonePosts(),"item")} marked as deleted. To prove it, load a fresh export later. HPM will tell you if any are still up.`),h("button.link",{onclick:()=>{recs.forEach(r=>delete r.del);photos.forEach(p=>delete p.del);A=null;dirty=!isSample;render(true);}},"Undo all"));}
+function markDone(r){if(r.pid)photos.forEach(p=>{if(p.id===r.pid)p.del=true;});else recs.forEach(x=>{if(x.text===(r.of!=null?r.of:r.text))x.del=true;});A=null;dirty=!isSample;render(true);say("Counted as deleted. Remember to remove it from the app too.");}
+// ---------- client report ----------
+async function clientForm(){const f={co:h("input",{value:co,placeholder:"Your company name"}),who:h("input",{placeholder:"Client name"}),by:h("input",{placeholder:"Your name"}),q:h("input",{type:"checkbox"}),ok:h("input",{type:"checkbox"})};
+  const v=await dialog("Client report",h("div",{},h("label",{},"Company",f.co),h("label",{},"Prepared for",f.who),h("label",{},"Prepared by",f.by),h("label.tick",{},f.q,"Include example posts"),h("label.tick",{},f.ok,"This person gave me their own data and agreed to this analysis")),[["Cancel",null],["Make report",()=>({co:f.co.value,who:f.who.value,by:f.by.value,q:f.q.checked,ok:f.ok.checked}),"gold"]]);
+  if(!v)return;if(!v.ok)return say("The report needs the person's agreement ticked first.",true);if(!v.who.trim())return say("Add who it is for.",true);
+  if(v.co!==co){co=v.co;dirty=!isSample;}
+  A=A||E.analyse(recs,gone,photos,taught);const {R,V,M,T,C}=A,B=before(),tb=(hd,rows)=>h("table",{},h("tr",{},hd.map(x=>h("th",{},x))),rows.map(r=>h("tr",{},r.map(x=>h("td",{},x))))),sec=(t,...k)=>h("section",{},h("h2",{},t),k);
+  const a=B&&tally(B),b=tally(T),SV=["","Low","Medium","High"];
+  const d=h("div",{id:"rep"},h("div.bar2",{},h("button.gold",{onclick:()=>print()},"Save as PDF"),h("button.ghost",{onclick:()=>{d.remove();document.body.classList.remove("reporting");}},"Close")),
+    h("article",{},h("p.co",{},v.co),h("h1",{},"Digital exposure report"),tb(["Prepared for","Prepared by","Date","Material"],[[v.who,v.by||"Not given",dt(Date.now()),`${plural(A.n,"item")}, ${plural(photos.filter(p=>!p.del).length,"photo")}`]]),isSample?h("p.warn",{},"Sample data. Everything in this report is made up."):null,
+    sec("Result",h("p.big1",{},"Exposure: "+T.level),h("p",{},`${plural(T.hi,"high risk leak")} and ${T.md} medium.`+(T.at[0]?` The threat with the most pieces in place is "${T.at[0].name.toLowerCase()}".`:""))),
+    a?sec("Before and after",tb(["","Before","Now"],[["Exposure",a.level,b.level],["Posts and photos leaking",a.leaks,b.leaks],["High risk leaks",a.hi,b.hi],["Pieces an attacker has",a.pcs,b.pcs]])):null,
+    T.at.length?sec("What the leaks allow",tb(["Threat","What it means","Pieces in place"],T.at.map(x=>[x.name,x.what,`${x.got.length} of ${x.need.length}`]))):null,
+    T.ex.length?sec("What to fix, worst first",tb(["Risk","Leak","Action"],T.ex.map(e=>[SV[e.sev],e.name+(e.ev.length?" ("+plural(e.n,"post")+")":""),h("div",{},e.fix,v.q?[...new Set(e.ev.map(r=>mask(r.text).slice(0,160)))].slice(0,2).map(x=>h("p.ex",{dir:"auto"},x)):null)]))):null,
+    sec("Behaviour",h("ul",{},R.heat?[h("li",{},`Most active ${span(R.peak.s,3)} (${pct(R.peak.share)} of activity).`),h("li",{},`Quietest ${span(R.quiet.s,6)}.`),R.predict?h("li",{},`Newest activity fell in the six expected hours ${pct(R.predict.hit)} of the time. Chance would be 25%.`):null]:h("li",{},"No clock times in the material."),(V.habits||[]).slice(0,3).map(x=>h("li",{},x[0]+": "+pct(x[1])+" of posts.")),(M.topics||[]).length?h("li",{},"Main topics: "+M.topics.slice(0,4).map(t=>t.name.toLowerCase()).join("; ")+"."):null,C.length?h("li",{},"Clues in text: "+C.map(c=>c.name.toLowerCase()+" ("+c.rows.length+")").join(", ")+"."):null)),
+    sec("Method and limits",h("p",{},"The material was supplied by the person named above, who agreed to this analysis. Nothing was collected from the internet. Findings come from pattern and word matching on that material and can include mistakes. Risk levels are the analyst's judgement and not a measured probability. Confidence for this amount of text: "+trust(A.items)[0].toLowerCase()+"."))));
+  document.body.append(d);document.body.classList.add("reporting");scrollTo(0,0);}
+// ---------- photos ----------
+const EXD=s=>{const m=/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/.exec(s||"");return m?+new Date(m[1],m[2]-1,m[3],m[4],m[5]):null;};
+async function addPhotos(fs){if(!K)return say("HPM locked while you were choosing. Unlock and pick again.",true);fs=fs.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));if(!fs.length)return say("Those are not photos.",true);dropSample();say("Reading photos…");let n=0;
+  for(const f of fs){const id=f.name+"|"+f.size;if(photos.some(p=>p.id===id)){if(!pics.has(id))pics.set(id,URL.createObjectURL(f));continue;}
+    let meta={};try{meta=E.exif(await f.slice(0,4e6).arrayBuffer());}catch(e){}
+    const marks=[];
+    if(self.BarcodeDetector)try{const b=await createImageBitmap(f);if((await new BarcodeDetector().detect(b)).length)marks.push("code");b.close();}catch(e){}
+    photos.unshift({id,name:f.name,t:EXD(meta.taken),meta,marks});pics.set(id,URL.createObjectURL(f));n++;}
+  if(n)dirty=true;A=null;render(true);say(n?`Checked ${plural(n,"photo")}.`:"Those photos were already added.");}
+async function cleanCopy(p){try{const im=new Image();im.src=pics.get(p.id);await im.decode();const k=Math.min(1,4096/Math.max(im.naturalWidth,im.naturalHeight)),c=h("canvas",{width:Math.round(im.naturalWidth*k),height:Math.round(im.naturalHeight*k)});c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));download("clean-"+Date.now()+".jpg",b,"image/jpeg");say("Clean copy saved. Hidden data is gone, visible marks are not.");}catch(e){say("This browser cannot open that photo format.",true);}}
+function photoCard(p){const m=p.meta,u=pics.get(p.id),img=u&&h("img",{src:u,alt:p.name,onclick:e=>e.target.classList.toggle("zoom"),onerror:e=>e.target.replaceWith(note("This browser cannot show this format. Hidden data was still checked."))});
+  const rows=[["Exact location",m.gps&&m.gps.join(", ")],["Taken",m.taken],["Device",m.device],["Edited with",m.software],["Owner name",m.owner],["Camera serial",m.serial]].filter(x=>x[1]);
+  const says=h("ul.says",{}),upd=()=>says.replaceChildren(...E.MARKS.filter(k=>p.marks.includes(k[0])).map(k=>h("li",{},h("b",{},k[1]+". "),k[2])));upd();
+  return card(p.name,img?h("div.pic",{},img):null,
+    img?h("div.row.l",{},h("button.link",{onclick:()=>img.classList.toggle("lift")},"Lift shadows"),h("button.link",{onclick:()=>cleanCopy(p)},"Save clean copy")):null,
+    img?note("Tap the photo to zoom, then drag."):null,
+    rows.length?h("dl.big",{},rows.map(([a,b])=>[h("dt",{},a),h("dd"+(a==="Exact location"?".hot":""),{},b)])):h("p",{},"No hidden data reached the browser. Android sometimes removes location when you pick from the gallery, so choose the photo through Files to be sure."),
+    h("details.leak",{},h("summary",{},h("b",{},"What can you see in "+p.name+"?"),h("em",{},"Tick marks")),E.MARKS.map(([k,l])=>h("label.tick",{},h("input",{type:"checkbox",checked:p.marks.includes(k),onchange:e=>{p.marks=p.marks.filter(x=>x!==k);if(e.target.checked)p.marks.push(k);A=null;dirty=!isSample;upd();}}),l))),
+    says,h("button.link.r",{onclick:()=>{photos=photos.filter(x=>x!==p);if(u)URL.revokeObjectURL(u);pics.delete(p.id);A=null;dirty=!isSample;render(true);}},"Remove"));}
+function portrait(){const {R,V,M}=A,s=[];if(!M.n)return "No text loaded.";
+  if(R.heat)s.push(`${R.peak.s>=18||R.peak.s<4?"A night poster":R.peak.s<11?"A morning poster":"A daytime poster"}, active about ${num(R.perWeek)} times a week.`);
+  if(M.topics.length)s.push(`Mostly into ${M.topics.slice(0,3).map(t=>t.name.toLowerCase()).join("; ")}.`);
+  const top=M.signals.slice(0,2).map(x=>x.means);if(top.length)s.push(`Comes across as ${top.join("; ")}.`);
+  const p=M.tone.pos,n=M.tone.neg;s.push(p>n*2&&p>.1?"Tone leans positive.":n>p*1.5&&n>.1?"Tone leans negative.":"Tone is fairly even.");
+  return s.join(" ")+" That is a guess from words and timing, no more.";}
+
+// ---------- report and share text ----------
+const mask=s=>s.replace(/-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/g,"[coordinates]").replace(/[\w.+-]+@[\w-]+\.[a-z.]{2,}/gi,"[email]").replace(/\+?\d[\d\s-]{6,}\d/g,"[number]").replace(/\bPK\d{2}[A-Z]{4}\d+\b/g,"[iban]");
+function summary(quotes){const {R,V,M,T}=A,o=[];
+  o.push("HPM report, "+dt(Date.now()),plural(A.n,"item")+" analysed. Confidence: "+trust(A.items)[0].toLowerCase()+".","","PORTRAIT",portrait(),"","RHYTHM");
+  if(R.heat)o.push("Busiest: "+span(R.peak.s,3)+" ("+pct(R.peak.share)+")","Quietest: "+span(R.quiet.s,6)+" ("+pct(R.quiet.share)+")","Per week: "+num(R.perWeek));
+  if(R.predict)o.push(`Predictability test: ${pct(R.predict.hit)} (random is 25%)`);
+  o.push("","WRITING");if(V.words){V.habits.slice(0,8).forEach(([l,v])=>o.push(l+": "+pct(v)));if(V.phrases.length)o.push("Repeated phrases: "+mask(V.phrases.map(x=>x[0]).join(", ")));}
+  if(V.links)V.links.forEach(l=>o.push(`${l.a} and ${l.b}: ${pct(l.score)} style match`));
+  o.push("","INTERESTS");(M.topics||[]).slice(0,8).forEach(t=>o.push(`${t.name}: ${plural(t.n,"post")}`));
+  o.push("","ATTITUDE");(M.signals||[]).forEach(s=>o.push(`${s.name}: ${pct(s.share)}`));
+  o.push("","CLUES IN TEXT");A.C.forEach(c=>o.push(`${c.name}: ${quotes?mask(c.rows.slice(0,8).map(x=>x.k+" ("+x.n+")").join(", ")):c.rows.length+" different"}`));
+  if(photos.length){o.push("","PHOTOS: "+photos.length+" checked, "+photos.filter(p=>p.meta.gps).length+" with hidden location");}
+  o.push("","THREATS. Exposure: "+T.level);T.at.forEach(a=>o.push(`${a.name}: ${a.got.length} of ${a.need.length} pieces`));
+  o.push("","FIXES");T.ex.forEach(e=>{o.push(`[${["","Low","Medium","High"][e.sev]}] ${e.name}${e.ev.length?" ("+plural(e.n,"post")+")":""}`,"  "+e.fix);if(quotes)e.ev.slice(0,3).forEach(r=>o.push("  > "+mask(r.text).replace(/\s+/g," ").slice(0,160)+" ("+dt(r.t)+")"));});
+  return o.join("\n");}
+async function report(){A=A||E.analyse(recs,gone,photos,taught);const box=h("textarea",{rows:9,readonly:true},summary(false));
+  const v=await dialog("Report",h("div",{},h("p",{},"The file is not encrypted. The short version below leaves out your full posts, so it is the one to paste to Claude."),box),[["Close",null],["Copy short version","copy"],["Save full file","file","gold"]]);
+  if(v==="file")download("hpm-report.txt",summary(true),"text/plain");
+  if(v==="copy")copy(box.value);}
+async function copy(x){try{await navigator.clipboard.writeText(x);say("Copied.");}catch(e){const t=h("textarea",{},x);document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();say(ok?"Copied.":"This browser blocked copying.",!ok);}}
+
+// ---------- shell ----------
+function go(t){tab=t;sel=null;render();scrollTo(0,0);}
+function render(keep){
+  const m=$("main");$("nav").hidden=false;$("#lock").hidden=false;$("header").hidden=false;if(!K)return gate();
+  const opened=keep?[...m.querySelectorAll("details")].map(d=>d.open&&d.querySelector("b")?.textContent):[];
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===tab?"page":"false"));
+  if(!A)Before=null;if(tab!=="load"&&has()&&!A)A=E.analyse(recs,gone,photos,taught);
+  const body=tab==="load"?P.load():tab==="clues"?[isSample?h("p.sample",{},"Sample data. These posts and photos are made up."):null,...P.clues()]:!has()&&tab!=="clues"?[empty()]:[isSample?h("p.sample",{},"Sample data. These posts are made up."):null,...P[tab](),card(null,h("p.note",{},h("b",{},"Confidence: "+trust(A.items)[0]+". "),trust(A.items)[1]))];
+  m.replaceChildren(...body.filter(Boolean));
+  if(keep)m.querySelectorAll("details").forEach(d=>{if(d.querySelector("b")&&opened.includes(d.querySelector("b").textContent))d.open=true;});
+}
+async function gate(){
+  $("nav").hidden=true;$("header").hidden=true;
+  const face=(...k)=>$("main").replaceChildren(h("div.gate",{},$("#mark").content.cloneNode(true),h("h1",{},"HPM"),h("h2.nm",{},"Human Pattern Mapping"),k));
+  if(top!==self)return face(h("p",{},"HPM does not run inside another page."));
+  if(!canCrypt)return face(h("p",{},"HPM will not open this way because the browser blocks encryption here. Open the installed app instead."));
+  let v,tr;try{v=await store("get");tr=await store("get",null,"tries")||{n:0,until:0};}catch(e){return face(h("p",{},"This browser is blocking storage, so HPM cannot keep a locked vault. Open it in a normal Chrome tab."));}
+  if(K)return;
+  const inst=installer&&h("button.ghost.wide",{type:"button",onclick:async()=>{const p=installer;installer=null;inst.remove();p.prompt();}},"Install as an app");
+  const i=passBox(v?"Password":"Create a password"),b=h("button.gold.wide",{type:"submit"},v?"Unlock":"Create and open"),msg=h("p.err",{role:"alert"});
+  if(!v){const j=passBox("Type it again");
+    return face(h("p.note",{},"First time here. Make a password that only you know."),h("form",{onsubmit:async e=>{e.preventDefault();const w=weak(i.value);if(w)return msg.textContent=w;if(i.value!==j.value)return msg.textContent="The two did not match.";
+      b.disabled=true;b.textContent="Locking it down…";try{const k=await newKey(i.value);await store("put",await seal(k));K=k;enter();}catch(x){b.disabled=false;b.textContent="Create and open";msg.textContent="Could not save on this browser.";}}},i,meter(i),j,msg,b,showBtn(i,j)),h("p.note",{},"There is no reset. If you forget it, your data cannot be recovered by anyone."),inst);}
+  const wait=()=>{const s=Math.ceil((tr.until-Date.now())/1000);if(s>0&&b.isConnected){b.disabled=i.disabled=true;b.textContent="Wait "+(s>90?Math.ceil(s/60)+" min":s+" s");setTimeout(wait,500);}else if(b.disabled){b.disabled=i.disabled=false;b.textContent="Unlock";}};
+  face(h("form",{onsubmit:async e=>{e.preventDefault();if(b.disabled||!i.value)return;b.disabled=true;b.textContent="Checking…";
+    // the try is counted before it is checked, so closing the tab does not dodge it
+    tr=await store("get",null,"tries")||{n:0,until:0};if(tr.until>Date.now())return wait();
+    tr.n++;tr.until=tr.n>=5?Date.now()+Math.min(36e5,3e4*2**(tr.n-5)):0;await store("put",tr,"tries");
+    let o;try{o=await open_(await store("get"),i.value);}catch(x){i.value="";b.disabled=false;b.textContent="Unlock";msg.textContent=tr.n<5?`Wrong password. ${plural(5-tr.n,"try").replace("trys","tries")} before a wait.`:"Wrong password. Wait before the next try.";wait();return;}
+    const missed=tr.n-1;await store("del",null,"tries");K=o.k;load(o.data);enter();if(missed)say(`${missed===1?"1 wrong password was":missed+" wrong passwords were"} tried before this.`,true);}},i,msg,b,showBtn(i)),
+    h("button.link",{type:"button",onclick:wipe},"Forgot it? Erase and start again"),inst);wait();}
+let last=Date.now(),hid=0;
+const bc=self.BroadcastChannel?new BroadcastChannel("hpm"):null;if(bc)bc.onmessage=()=>K&&lock(true); // one open tab at a time
+function enter(){last=Date.now();try{navigator.storage.persist();}catch(e){}tab="load";if(bc)bc.postMessage(1);render();scrollTo(0,0);}
+["pointerdown","keydown","scroll"].forEach(x=>addEventListener(x,()=>{last=Date.now();},{passive:true,capture:true}));
+setInterval(()=>{if(!K)return;if(dirty)flush();if(Date.now()-last>3e5||(document.hidden&&Date.now()-hid>12e4))lock(true);},1000);
+document.addEventListener("visibilitychange",()=>{document.body.classList.toggle("away",document.hidden);if(document.hidden){hid=Date.now();flush();}else if(K&&Date.now()-hid>12e4)lock(true);});
+addEventListener("pageshow",e=>{if(e.persisted&&K)lock(true);});
+addEventListener("beforeunload",e=>{if(dirty&&!isSample)e.preventDefault();});
+$("#lock").onclick=()=>lock();document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e;const p=$(".gate input");if(!K&&!(p&&p.value))gate();});
+addEventListener("appinstalled",()=>{installer=null;});
+if(location.protocol==="https:"||location.hostname==="127.0.0.1"||location.hostname==="localhost")try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});}catch(e){}
+gate();
+})();
+</script>
+</body></html>
