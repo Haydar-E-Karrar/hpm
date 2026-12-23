@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3WDGVx9/Yms2B7aEMNM87Xi2VNPAB2eUezlkJM27h+s=' 'sha256-fE2GAQ3g7X+pTB2Xr2Naeb66DLUthg9xAQ+U+txHOWQ='; style-src 'unsafe-inline'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ge0uIWXjcmedIK1WsKv3UgMEiIohN67r9NEzfr/h9mc=' 'sha256-hcfjqRqWiJ2AMG695RgTuYwM3+LbUiaqS6obsVUEZmk='; style-src 'unsafe-inline'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#100e0a">
 <title>HPM</title><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -206,6 +206,37 @@ function fromPaste(text){
   }
   const blocks=/\n\s*\n/.test(text)?text.split(/\r?\n\s*\r?\n/):lines;
   return blocks.filter(b=>b.trim()).map(b=>rec(null,b,"Pasted","post"));
+}
+// text copied out of a screenshot: drop buttons and counters, turn "2h" or "December 20" into dates
+const JUNK=/^(\W*|(\d[\d.,]*\s?[kKmM]?\s*)+|like|likes|liked|reply|replies|share|shares|send|save|saved|comment|comments|follow|following|followers|message|more|see more|\.{0,3}\s?more|see (original|translation)|view (translation|insights|all.*|\d+.*|activity)|liked by .*|[\d.,]+[km]? (likes?|comments?|shares?|views?|replies|reposts?|quotes?|bookmarks?|reactions?|posts?|followers?|following)( .*)?|(reply|like|see translation|\s|\d+[smhdw])+|boost post|edited|add a comment.*|write a comment.*|comment as .*|post your reply|most relevant.*|translate post|suggested for you|sponsored|home|search|reels|profile|notifications|posts|\d{1,2}:\d{2}(\s?[ap]m)?|\d{1,3}%|lte|5g|4g)$/i;
+const MN="jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec";
+function screenTime(l,now){
+  const x=l.replace(/[\u{1F30D}-\u{1F310}\u{1F465}\u{1F512}]/gu,"").replace(/\bedited\b/i,"").replace(/^[\s·•.\-|]+|[\s·•.\-|]+$/g,"").trim(),pad=n=>String(n).padStart(2,"0");
+  const out=(d,c)=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`+(c?` ${pad(d.getHours())}:${pad(d.getMinutes())}`:"");
+  let m=/^(\d{1,3})\s?(s|m|h|d|w|secs?|seconds?|mins?|minutes?|hrs?|hours?|days?|weeks?)(\s+ago)?$/i.exec(x);
+  if(m){const u=m[2][0].toLowerCase(),ms={s:1e3,m:6e4,h:HOUR,d:DAY,w:7*DAY}[u];return out(new Date(now-m[1]*ms),"smh".includes(u));}
+  if(/^just now$/i.test(x))return out(new Date(now),true);
+  const tm=t=>{const k=/(\d{1,2}):(\d{2})\s*([ap]m)?/i.exec(t||"");if(!k)return null;let H=+k[1];const a=(k[3]||"").toLowerCase();if(a==="pm"&&H<12)H+=12;if(a==="am"&&H===12)H=0;return H<24&&k[2]<60?[H,+k[2]]:null;};
+  const T="(?:[\\s,·•]+(?:at\\s+)?(\\d{1,2}:\\d{2}\\s*(?:[ap]m)?))?";
+  m=new RegExp("^(yesterday|today)"+T+"$","i").exec(x);
+  if(m){const d=new Date(now-(/^y/i.test(m[1])?DAY:0)),c=tm(m[2]);if(c)d.setHours(c[0],c[1]);return out(d,!!c);}
+  const mk=(mo,d,y,c)=>{const D=new Date(y||new Date(now).getFullYear(),MON[mo.toLowerCase().slice(0,3)],+d);if(c)D.setHours(c[0],c[1]);if(!y&&+D>now+DAY)D.setFullYear(D.getFullYear()-1);return +d>31?null:out(D,!!c);};
+  m=new RegExp("^(?:(\\d{1,2}:\\d{2}\\s*(?:[ap]m)?)\\s*[·•]\\s*)?("+MN+")[a-z]*\\.?\\s+(\\d{1,2})(?:,?\\s+(\\d{4}))?"+T+"$","i").exec(x);if(m)return mk(m[2],m[3],m[4],tm(m[1]||m[5]));
+  m=new RegExp("^(\\d{1,2})\\s+("+MN+")[a-z]*\\.?(?:,?\\s+(\\d{4}))?"+T+"$","i").exec(x);if(m)return mk(m[2],m[1],m[3],tm(m[4]));
+  return null;
+}
+function fromScreen(text,now){
+  now=now||Date.now();const L=[];
+  for(let l of text.split(/\r?\n/)){l=l.trim();if(!l)continue;
+    const head=/^(?:.*\s)?@[\w.]{2,}\s*[·•\-]\s*(.+)$/.exec(l),ht=head&&screenTime(head[1],now);if(ht){L.push({t:ht,head:true});continue;}
+    const t=screenTime(l,now);if(t){L.push({t});continue;}
+    if(JUNK.test(l)||/^@[\w.]+$/.test(l))continue;
+    L.push({x:l.replace(/\s*(\.{3}|…)\s*(see )?more$/i,"")});}
+  const ts=L.filter(l=>l.t);if(!ts.length)return L.map(l=>l.x).join("\n");
+  const after=!L.some(l=>l.head)&&!L[L.length-1].x,out=[];let buf=[],t=null; // Instagram puts the date under the post, X and Facebook above it
+  const put=()=>{if(buf.length)out.push((t?t+" | ":"")+buf.join(" "));buf=[];};
+  for(const l of L){if(l.x)buf.push(l.x);else if(after){t=l.t;put();t=null;}else{put();t=l.t;}}
+  put();return out.join("\n");
 }
 function csvRows(s){
   const rows=[];let r=[],c="",q=false;
@@ -580,7 +611,7 @@ function sample(){
   return out;
 }
 const samplePhotos=()=>[{id:'s1',name:'roof-chai.jpg',t:Date.now()-9*DAY,meta:{gps:[33.6844,73.0479],device:'Example Phone 5',taken:'2026:12:14 17:12:08'},marks:['window','land']},{id:'s2',name:'gym-mirror.jpg',t:Date.now()-20*DAY,meta:{},marks:['sign','body','wear']}];
-return {shape,toneOf,TOPICS:Object.keys(TOPICS),MARKS,exif,samplePhotos,DAYS,DAY,HOUR,parseText,unzip,keyOf,analyse,sample,hash,readDate,words};
+return {fromScreen,shape,toneOf,TOPICS:Object.keys(TOPICS),MARKS,exif,samplePhotos,DAYS,DAY,HOUR,parseText,unzip,keyOf,analyse,sample,hash,readDate,words};
 })();
 if(typeof module!=="undefined")module.exports=E;
 </script>
@@ -696,6 +727,10 @@ load(){
       h("button.gold.wide",{onclick:()=>fi.click()},"Choose files"),fi,
       h("label",{for:"paste"},"Or paste posts"),ta,
       h("button.ghost.wide",{onclick:()=>{const v=ta.value;if(!v.trim())return say("Paste something first.",true);let l;try{l=E.parseText(v,"pasted");}catch(e){return say(e.message,true);}add(l,$("#lab").value.trim());}},"Add pasted posts"),
+      h("details.leak",{style:"margin-top:14px"},h("summary",{},h("b",{},"Got a screenshot instead?")),
+        h("p",{},"1. Open the screenshot and copy its text with your phone. On a Pixel, open it in Google Photos and use Lens, or use Circle to Search."),h("p",{},"2. Paste it in the box above and tap Clean up. Buttons, counters and likes are removed and times like 2h become real dates."),h("p",{},"3. Check it, delete any names left over, then tap Add pasted posts."),
+        h("button.ghost.wide",{onclick:()=>{if(!ta.value.trim())return say("Paste the copied text in the box first.",true);const v=E.fromScreen(ta.value);if(!v)return say("No post text found in that.",true);ta.value=v;ta.scrollIntoView({block:"center"});say("Cleaned. Check it before you add it.");}},"Clean up screenshot text"),
+        note("To check the picture for signs, plates and other marks, add it on the Clues page.")),
       note("Put a date and time at the start of each post. Without times there is no rhythm analysis."),
       !has()&&h("button.link",{onclick:()=>{recs=E.sample();photos=E.samplePhotos();isSample=true;A=null;go("rhythm");}},"Look around with made-up posts first")),
     layout?card("That file did not load",h("p",{},"Copy its layout and paste it to Claude to get it supported. Only the structure is copied, none of your words, names or numbers."),h("button.gold.wide",{onclick:()=>copy(layout)},"Copy file layout")):null,
